@@ -1,3 +1,40 @@
+const codeRain = document.querySelector('.code-rain');
+const codeSnippets = [
+    'const build = () => { return "awesome"; }',
+    'if (user && user.isCreative) { ship(); }',
+    'await deploy({ platform: "Vercel" });',
+    'const portfolio = ["design", "code", "launch"];',
+    'function createImpact() { return <magic />; }',
+    'console.log("Building the future, one line at a time");',
+    'const stack = ["React", "Node", "TypeScript"];',
+    'let focus = "clean UI + scalable backend";',
+    'export default function Developer() { return <Vision />; }',
+    'const learning = "always";',
+    'useEffect(() => { evolve(); }, [ideas]);',
+    'return <Portfolio glow={true} />;',
+    'const velocity = "fast";',
+    'while (curiosity) { build(); }',
+    'const future = developer + discipline;'
+];
+
+const codeColors = ['#00fff5', '#1bd3ff', '#4df6ff', '#6ee7ff', '#7cfc00'];
+
+if (codeRain) {
+    for (let i = 0; i < 38; i += 1) {
+        const line = document.createElement('span');
+        line.className = 'code-rain-line';
+        line.textContent = codeSnippets[Math.floor(Math.random() * codeSnippets.length)];
+        line.style.left = `${Math.random() * 100}%`;
+        line.style.color = codeColors[Math.floor(Math.random() * codeColors.length)];
+        line.style.opacity = String(0.22 + Math.random() * 0.55);
+        line.style.animationDuration = `${7.5 + Math.random() * 6.5}s`;
+        line.style.animationDelay = `${Math.random() * -14}s`;
+        line.style.transform = `translateX(${Math.random() * 24 - 12}px)`;
+        line.style.filter = `blur(${Math.random() * 0.2}px)`;
+        codeRain.appendChild(line);
+    }
+}
+
 // Cursor trail effect
 document.addEventListener('mousemove', (e) => {
     if (Math.random() > 0.8) {

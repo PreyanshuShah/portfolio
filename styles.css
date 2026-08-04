@@ -47,6 +47,43 @@ body {
     color: var(--text-primary);
     overflow-x: hidden;
     cursor: crosshair;
+    position: relative;
+}
+
+.code-rain {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.45;
+    mask-image: linear-gradient(to bottom, transparent, rgba(0, 0, 0, 0.94), transparent);
+    filter: saturate(1.2);
+}
+
+.code-rain::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+        radial-gradient(circle at center, rgba(0, 255, 245, 0.12), transparent 60%),
+        linear-gradient(180deg, rgba(0, 0, 0, 0.45), transparent 12%, transparent 88%, rgba(0, 0, 0, 0.38));
+}
+
+.code-rain-line {
+    position: absolute;
+    top: -20%;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: clamp(0.7rem, 1.05vw, 1rem);
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    white-space: nowrap;
+    text-shadow:
+        0 0 8px currentColor,
+        0 0 18px currentColor,
+        0 0 32px rgba(0, 255, 245, 0.35);
+    animation: codeRain linear infinite;
+    will-change: transform;
 }
 
 body::before {
@@ -57,9 +94,9 @@ body::before {
     width: 200%;
     height: 200%;
     background:
-        radial-gradient(circle at 20% 50%, var(--gradient-cyan) 0%, transparent 50%),
-        radial-gradient(circle at 80% 80%, var(--gradient-magenta) 0%, transparent 50%),
-        radial-gradient(circle at 40% 20%, var(--gradient-yellow) 0%, transparent 50%);
+        radial-gradient(circle at 20% 50%, rgba(30, 148, 255, 0.28) 0%, transparent 42%),
+        radial-gradient(circle at 80% 80%, rgba(0, 255, 245, 0.18) 0%, transparent 48%),
+        radial-gradient(circle at 40% 20%, rgba(0, 34, 120, 0.4) 0%, transparent 54%);
     animation: gradientShift 20s ease infinite;
     pointer-events: none;
     z-index: 0;
@@ -75,7 +112,8 @@ body::after {
     background-image:
         linear-gradient(var(--grid-line) 1px, transparent 1px),
         linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
-    background-size: 50px 50px;
+    background-size: 70px 70px;
+    opacity: 0.22;
     pointer-events: none;
     z-index: 0;
 }
@@ -89,6 +127,9 @@ body::after {
     max-width: 1400px;
     margin: 0 auto;
     padding: 0 2.5rem;
+    background: linear-gradient(180deg, rgba(3, 8, 25, 0.18), rgba(3, 8, 25, 0.3));
+    backdrop-filter: blur(2px);
+    border-radius: 0 0 24px 24px;
 }
 
 header {
@@ -135,34 +176,55 @@ footer {
     text-align: center;
     border-top: 1px solid var(--border-soft);
     margin-top: 6rem;
+    position: relative;
+}
+
+footer::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at top, rgba(0, 255, 245, 0.08), transparent 55%);
+    pointer-events: none;
+    z-index: 0;
 }
 
 /* ==============================
    Contact Section
 ============================== */
 .contact-card {
-    background: linear-gradient(135deg, color-mix(in srgb, var(--accent-cyan) 18%, transparent), color-mix(in srgb, var(--accent-magenta) 12%, transparent));
-    border: 2px solid var(--border-soft);
-    border-radius: 16px;
+    background:
+        linear-gradient(135deg, color-mix(in srgb, var(--accent-cyan) 16%, rgba(10, 14, 39, 0.88)), rgba(10, 14, 39, 0.9)),
+        rgba(10, 14, 39, 0.9);
+    border: 2px solid rgba(0, 255, 245, 0.25);
+    border-radius: 18px;
     padding: 3rem 2.5rem;
     position: relative;
     overflow: hidden;
-    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.25);
+    box-shadow: 0 22px 70px rgba(0, 0, 0, 0.35);
+    backdrop-filter: blur(6px);
+    z-index: 1;
 }
 
 .contact-card::before {
     content: '';
     position: absolute;
     inset: -2px;
-    border-radius: 16px;
-    border: 1px solid color-mix(in srgb, var(--accent-cyan) 40%, transparent);
-    opacity: 0.6;
+    border-radius: 18px;
+    border: 1px solid color-mix(in srgb, var(--accent-cyan) 45%, transparent);
+    opacity: 0.8;
     pointer-events: none;
 }
 
 .contact-copy {
     max-width: 620px;
     margin: 0 auto 2rem;
+}
+
+.contact-card .section-title {
+    background: none;
+    -webkit-text-fill-color: var(--text-primary);
+    color: var(--text-primary);
+    text-shadow: 0 0 18px rgba(0, 255, 245, 0.12);
 }
 
 .contact-lead {
@@ -307,6 +369,17 @@ body.theme-light .accent::after {
     color: var(--bg-dark);
     box-shadow: 0 10px 30px rgba(0, 255, 245, 0.35);
     transform: translateY(-2px);
+}
+
+body.theme-light .cv-link {
+    border-color: #0f4c81;
+    color: #0f4c81;
+}
+
+body.theme-light .cv-link:hover {
+    background: #0f4c81;
+    color: #ffffff;
+    box-shadow: 0 10px 26px rgba(15, 76, 129, 0.3);
 }
 
 .theme-toggle {
@@ -826,28 +899,63 @@ body.theme-light .string { color: #8a5a00; }
 .social-links {
     display: flex;
     justify-content: center;
-    gap: 2rem;
+    gap: 1rem;
     margin-bottom: 2rem;
+    flex-wrap: wrap;
 }
 
 .social-links a {
-    color: var(--text-secondary);
+    color: var(--text-primary);
     text-decoration: none;
-    font-size: 1.2rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 56px;
+    height: 56px;
     transition: all 0.3s ease;
-    padding: 1rem;
-    border: 2px solid transparent;
+    border: 1px solid rgba(0, 255, 245, 0.28);
+    border-radius: 16px;
+    background: rgba(9, 14, 34, 0.8);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
+    font-family: 'Unbounded', sans-serif;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+}
+
+.social-links a span {
+    display: inline-block;
+    line-height: 1;
+}
+
+.social-links a.github {
+    background: linear-gradient(135deg, #111827, #1f2937);
+}
+
+.social-links a.linkedin {
+    background: linear-gradient(135deg, #0a66c2, #004182);
+}
+
+.social-links a.email {
+    background: linear-gradient(135deg, #ea4335, #b91c1c);
+}
+
+.social-links a.instagram {
+    background: linear-gradient(135deg, #e1306c, #833ab4);
 }
 
 .social-links a:hover {
-    color: var(--accent-cyan);
+    color: #ffffff;
     border-color: var(--accent-cyan);
-    transform: scale(1.1) rotate(5deg);
+    transform: translateY(-4px) scale(1.05);
+    box-shadow: 0 14px 30px rgba(0, 255, 245, 0.18);
 }
 
 footer p {
     color: var(--text-secondary);
     font-size: 0.9rem;
+    position: relative;
+    z-index: 1;
+    margin-top: 1.5rem;
 }
 
 /* ==============================
@@ -940,6 +1048,15 @@ footer p {
     to {
         opacity: 0;
         transform: scale(2);
+    }
+}
+
+@keyframes codeRain {
+    from {
+        transform: translateY(-15vh);
+    }
+    to {
+        transform: translateY(115vh);
     }
 }
 
