@@ -1,0 +1,140 @@
+/* ---------- 19. Responsive Breakpoints ---------- */
+@media (max-width: 1120px) {
+    .brand-name { display: none; }
+
+    .hero-stage {
+        grid-template-columns: minmax(0, 1.2fr) minmax(240px, 0.72fr);
+    }
+}
+
+@media (max-width: 960px) {
+    .hero-stage {
+        grid-template-columns: 1fr;
+    }
+
+    .hero-portrait-wrap {
+        justify-self: start;
+        max-width: 340px;
+    }
+
+    .about-grid,
+    .beyond-head {
+        grid-template-columns: 1fr;
+    }
+
+    .case-study,
+    .case-study.is-reversed {
+        grid-template-columns: 1fr;
+    }
+
+    .case-study.is-reversed .case-media,
+    .case-study.is-reversed .case-content {
+        order: initial;
+    }
+
+    .frame-wide,
+    .frame-tall,
+    .frame-mid,
+    .frame-offset {
+        grid-column: span 6;
+        margin-top: 0;
+    }
+
+    .tl-entry {
+        grid-template-columns: 1fr;
+        gap: 0.45rem;
+    }
+}
+
+@media (max-width: 840px) {
+    .primary-nav,
+    .header-cta { display: none; }
+
+    .menu-toggle { display: inline-flex; }
+
+    .hero-title { font-size: clamp(1.95rem, 9.2vw, 4.3rem); }
+
+    .about-pillars { grid-template-columns: 1fr; }
+
+    .core-stack-grid,
+    .skills-matrix {
+        grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    }
+
+    .cert-row {
+        grid-template-columns: 1fr;
+        gap: 0.2rem;
+    }
+
+    .ledger-row {
+        grid-template-columns: 1fr;
+        gap: 0.2rem;
+    }
+
+    .tl-kind { margin-left: 0; }
+}
+
+@media (max-width: 600px) {
+    .frame-wide,
+    .frame-tall,
+    .frame-mid,
+    .frame-offset {
+        grid-column: 1 / -1;
+    }
+
+    .frame-tall .gallery-media,
+    .frame-mid .gallery-media,
+    .frame-wide .gallery-media,
+    .frame-offset .gallery-media {
+        aspect-ratio: 4 / 3;
+    }
+
+    .segmented-tabs {
+        width: 100%;
+        justify-content: space-between;
+        overflow-x: auto;
+    }
+
+    .seg-tab {
+        flex: 1;
+        padding: 0.5rem 0.65rem;
+        font-size: 0.78rem;
+        text-align: center;
+    }
+
+    .hero-footer {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .scroll-indicator { display: none; }
+
+    .footer-meta {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .hero-cta-group .btn { width: 100%; }
+}
+
+
+/* ---------- 21. Reduced Motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+
+    *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+
+    .line-inner,
+    .hero-stagger,
+    .reveal-up {
+        opacity: 1 !important;
+        transform: none !important;
+    }
+
+    .timeline-spine-fill { transform: scaleY(1) !important; }
+    .cursor-dot, .cursor-ring { display: none !important; }
+}

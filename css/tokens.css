@@ -1,0 +1,54 @@
+/* ---------- 1. Custom Properties / Tokens ---------- */
+:root {
+    --bg: #06070A;
+    --bg-elevated: #0C0E13;
+    --bg-surface: #12151D;
+    --bg-glass: rgba(6, 7, 10, 0.76);
+    --ink: #F4F5F7;
+    --ink-secondary: #9CA3B4;
+    --ink-muted: #61697A;
+    --border: rgba(255, 255, 255, 0.08);
+    --border-strong: rgba(255, 255, 255, 0.18);
+    --accent: #5B8CFF;
+    --accent-violet: #8A6CFF;
+    --accent-soft: rgba(91, 140, 255, 0.13);
+    --accent-glow: rgba(91, 140, 255, 0.28);
+    --status-live: #34D399;
+    --btn-primary-bg: #F4F5F7;
+    --btn-primary-ink: #06070A;
+    --shadow-lg: 0 34px 90px rgba(0, 0, 0, 0.58);
+    --grain-opacity: 0.036;
+    --canvas-opacity: 0.85;
+
+    --font-display: 'Unbounded', sans-serif;
+    --font-body: 'Space Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+
+    --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+    --ease-smooth: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+
+    --header-h: 72px;
+    --shell-max: 1400px;
+    --shell-pad: clamp(1.25rem, 4vw, 3.5rem);
+}
+
+body.theme-light {
+    --bg: #F5F5F1;
+    --bg-elevated: #FFFFFF;
+    --bg-surface: #EAEAE4;
+    --bg-glass: rgba(245, 245, 241, 0.8);
+    --ink: #0D0F14;
+    --ink-secondary: #4C5362;
+    --ink-muted: #767E8F;
+    --border: rgba(13, 15, 20, 0.1);
+    --border-strong: rgba(13, 15, 20, 0.24);
+    --accent: #2D5BFF;
+    --accent-violet: #6842FF;
+    --accent-soft: rgba(45, 91, 255, 0.1);
+    --accent-glow: rgba(45, 91, 255, 0.2);
+    --btn-primary-bg: #0D0F14;
+    --btn-primary-ink: #F5F5F1;
+    --shadow-lg: 0 28px 70px rgba(13, 15, 20, 0.12);
+    --grain-opacity: 0.02;
+    --canvas-opacity: 0.48;
+}

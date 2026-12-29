@@ -1,0 +1,274 @@
+/* ---------- 5. Custom Cursor (Fine Pointer Only) ---------- */
+.cursor-dot,
+.cursor-ring {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    pointer-events: none;
+    z-index: 950;
+    transform: translate(-50%, -50%);
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .cursor-dot,
+    .cursor-ring {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .cursor-dot {
+        width: 5px;
+        height: 5px;
+        border-radius: 50%;
+        background: var(--ink);
+        transition: opacity 0.25s ease;
+    }
+
+    .cursor-ring {
+        width: 34px;
+        height: 34px;
+        border-radius: 50%;
+        border: 1px solid rgba(244, 245, 247, 0.34);
+        transition:
+            width 0.32s var(--ease-out-expo),
+            height 0.32s var(--ease-out-expo),
+            background-color 0.32s var(--ease-out-expo),
+            border-color 0.32s var(--ease-out-expo),
+            opacity 0.25s ease;
+    }
+
+    body.theme-light .cursor-ring {
+        border-color: rgba(13, 15, 20, 0.28);
+    }
+
+    .cursor-label {
+        font-family: var(--font-mono);
+        font-size: 0.62rem;
+        font-weight: 600;
+        letter-spacing: 0.14em;
+        color: var(--btn-primary-ink);
+        opacity: 0;
+        transform: scale(0.8);
+        transition: opacity 0.25s ease, transform 0.25s var(--ease-out-expo);
+    }
+
+    body.cursor-hover .cursor-ring {
+        width: 52px;
+        height: 52px;
+        border-color: var(--accent);
+        background: rgba(91, 140, 255, 0.08);
+    }
+
+    body.cursor-labeled .cursor-ring {
+        width: 78px;
+        height: 78px;
+        background: var(--btn-primary-bg);
+        border-color: var(--btn-primary-bg);
+    }
+
+    body.cursor-labeled .cursor-dot {
+        opacity: 0;
+    }
+
+    body.cursor-labeled .cursor-label {
+        opacity: 1;
+        transform: scale(1);
+    }
+
+    body.cursor-hidden .cursor-dot,
+    body.cursor-hidden .cursor-ring {
+        opacity: 0;
+    }
+}
+
+
+/* ---------- 16. Case Study Detail Drawer / Modal ---------- */
+.project-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 920;
+    display: flex;
+    justify-content: flex-end;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity 0.35s ease, visibility 0.35s ease;
+}
+
+.project-modal.is-open {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+}
+
+.modal-backdrop {
+    position: absolute;
+    inset: 0;
+    background: rgba(3, 4, 8, 0.74);
+    backdrop-filter: blur(8px);
+}
+
+.modal-sheet {
+    position: relative;
+    width: min(680px, 100%);
+    height: 100%;
+    overflow-y: auto;
+    background: var(--bg-elevated);
+    border-left: 1px solid var(--border);
+    transform: translateX(100%);
+    transition: transform 0.5s var(--ease-out-expo);
+    box-shadow: var(--shadow-lg);
+}
+
+.project-modal.is-open .modal-sheet { transform: translateX(0); }
+
+.modal-close {
+    position: sticky;
+    top: 1rem;
+    float: right;
+    margin: 1rem 1rem -3rem 0;
+    z-index: 5;
+    width: 40px;
+    height: 40px;
+    border-radius: 999px;
+    background: rgba(6, 7, 10, 0.75);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: #F4F5F7;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    backdrop-filter: blur(10px);
+    transition: transform 0.3s var(--ease-out-expo), border-color 0.25s ease;
+}
+
+.modal-close:hover { transform: rotate(90deg); border-color: var(--accent); }
+
+.modal-media { width: 100%; aspect-ratio: 16 / 9; background: var(--bg-surface); overflow: hidden; }
+.modal-media img { width: 100%; height: 100%; object-fit: cover; }
+
+.modal-body {
+    padding: clamp(1.75rem, 4vw, 2.75rem);
+    display: flex;
+    flex-direction: column;
+    gap: 1.2rem;
+}
+
+.modal-index { color: var(--ink-muted); }
+.modal-category { color: var(--accent); margin-top: -0.75rem; }
+
+.modal-title {
+    font-family: var(--font-display);
+    font-size: clamp(1.55rem, 3vw, 2.25rem);
+    font-weight: 600;
+    line-height: 1.1;
+    letter-spacing: -0.03em;
+}
+
+.modal-desc { color: var(--ink-secondary); font-size: 1.02rem; line-height: 1.7; }
+.modal-contrib-text { color: var(--ink-secondary); font-size: 0.96rem; line-height: 1.65; }
+
+.modal-meta-block { padding-top: 1.2rem; border-top: 1px solid var(--border); }
+.modal-meta-block h4 { color: var(--ink-muted); margin-bottom: 0.75rem; }
+
+.modal-highlights { display: grid; gap: 0.58rem; }
+
+.modal-highlights li {
+    position: relative;
+    padding-left: 1.2rem;
+    color: var(--ink-secondary);
+    line-height: 1.6;
+}
+
+.modal-highlights li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0.65em;
+    width: 6px;
+    height: 1px;
+    background: var(--accent);
+}
+
+.modal-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.85rem;
+    padding-top: 1.2rem;
+    border-top: 1px solid var(--border);
+}
+
+
+/* ---------- 20. Floating Background Audio Pill ---------- */
+.sound-pill {
+    position: fixed;
+    right: clamp(1rem, 2.5vw, 1.8rem);
+    bottom: clamp(1rem, 2.5vw, 1.8rem);
+    z-index: 820;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.58rem 1rem;
+    border-radius: 999px;
+    background: rgba(6, 7, 10, 0.78);
+    backdrop-filter: blur(16px) saturate(140%);
+    -webkit-backdrop-filter: blur(16px) saturate(140%);
+    border: 1px solid var(--border-strong);
+    color: var(--ink-secondary);
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.4);
+    transition: border-color 0.25s ease, color 0.25s ease, transform 0.3s var(--ease-out-expo), box-shadow 0.3s ease;
+}
+
+body.theme-light .sound-pill {
+    background: rgba(255, 255, 255, 0.84);
+    box-shadow: 0 12px 30px rgba(13, 15, 20, 0.12);
+}
+
+.sound-pill:hover {
+    color: var(--ink);
+    border-color: var(--accent);
+    transform: translateY(-2px);
+}
+
+.sound-pill.is-playing {
+    color: var(--ink);
+    border-color: color-mix(in srgb, var(--accent) 60%, var(--border-strong));
+    box-shadow: 0 12px 32px rgba(91, 140, 255, 0.22);
+}
+
+.sound-label {
+    font-size: 0.64rem;
+    letter-spacing: 0.12em;
+}
+
+.eq-bars {
+    display: inline-flex;
+    align-items: flex-end;
+    gap: 2.5px;
+    height: 12px;
+    width: 15px;
+}
+
+.eq-bars span {
+    display: block;
+    width: 2.5px;
+    height: 4px;
+    border-radius: 999px;
+    background: currentColor;
+    transition: height 0.2s ease, background-color 0.2s ease;
+}
+
+.sound-pill.is-playing .eq-bars span {
+    background: var(--accent);
+    animation: eqBounce 0.9s ease-in-out infinite;
+}
+
+.sound-pill.is-playing .eq-bars span:nth-child(2) { animation-delay: 0.18s; }
+.sound-pill.is-playing .eq-bars span:nth-child(3) { animation-delay: 0.36s; }
+.sound-pill.is-playing .eq-bars span:nth-child(4) { animation-delay: 0.54s; }
+
+@keyframes eqBounce {
+    0%, 100% { height: 3px; }
+    50% { height: 12px; }
+}
