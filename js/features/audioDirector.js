@@ -22,6 +22,7 @@ export const initAudioDirector = () => {
     let userMutedBg = false;
     let isVideoInView = false;
     let bgPausedByVideo = false;
+    let autoplayBlocked = false;
 
     const syncPlayUI = () => {
         if (!storyVideo) return;
@@ -47,12 +48,19 @@ export const initAudioDirector = () => {
         if (!bgMusic || !soundBtn) return;
         const playing = !bgMusic.paused && !bgMusic.muted;
         soundBtn.classList.toggle('is-playing', playing);
+        soundBtn.classList.toggle('needs-gesture', !playing && autoplayBlocked && !userMutedBg && !bgPausedByVideo);
         soundBtn.setAttribute('aria-pressed', playing ? 'true' : 'false');
         soundBtn.setAttribute('aria-label', playing ? 'Mute background music' : 'Play background music');
         if (soundLabel) {
-            soundLabel.textContent = bgPausedByVideo && !userMutedBg
-                ? 'Video Audio'
-                : (playing ? 'Sound On' : 'Play Sound');
+            if (bgPausedByVideo && !userMutedBg) {
+                soundLabel.textContent = 'Video Audio';
+            } else if (playing) {
+                soundLabel.textContent = 'Sound On';
+            } else if (autoplayBlocked && !userMutedBg) {
+                soundLabel.textContent = 'Tap for Sound';
+            } else {
+                soundLabel.textContent = 'Play Sound';
+            }
         }
     };
 
@@ -163,6 +171,7 @@ export const initAudioDirector = () => {
     }
 
     if (bgMusic && soundBtn) {
+        bgMusic.muted = false;
         bgMusic.volume = 1.0;
 
         const tryStartCurrentAudio = () => {
@@ -175,20 +184,29 @@ export const initAudioDirector = () => {
             bgMusic.volume = 1.0;
             return bgMusic.play()
                 .then(() => {
+                    autoplayBlocked = false;
                     syncSoundUI();
                     return true;
                 })
                 .catch(() => {
+                    autoplayBlocked = true;
                     syncSoundUI();
                     return false;
                 });
         };
 
+        // Attempt immediate unmuted full-volume autoplay on open (and retry once media buffers)
         tryStartCurrentAudio();
+        bgMusic.addEventListener('canplay', () => {
+            if (bgMusic.paused && !userMutedBg && !bgPausedByVideo) {
+                tryStartCurrentAudio();
+            }
+        }, { once: true });
 
-        const unlockEvents = ['pointerdown', 'keydown', 'touchstart'];
+        // Synchronous unlock on the very first interaction (includes click & touchend for iOS Safari)
+        const unlockEvents = ['click', 'touchend', 'pointerdown', 'keydown'];
         const removeUnlockListeners = () => {
-            unlockEvents.forEach((evt) => document.removeEventListener(evt, unlockAudio));
+            unlockEvents.forEach((evt) => document.removeEventListener(evt, unlockAudio, true));
         };
         const unlockAudio = (e) => {
             if (e.target.closest('#sound-toggle, #video-toggle-mute, #video-toggle-play')) {
@@ -199,13 +217,14 @@ export const initAudioDirector = () => {
                 if (started) removeUnlockListeners();
             });
         };
-        unlockEvents.forEach((evt) => document.addEventListener(evt, unlockAudio, { passive: true }));
+        unlockEvents.forEach((evt) => document.addEventListener(evt, unlockAudio, { capture: true, passive: true }));
 
         soundBtn.addEventListener('click', () => {
             removeUnlockListeners();
             if (bgMusic.paused || bgMusic.muted) {
                 userMutedBg = false;
                 bgPausedByVideo = false;
+                autoplayBlocked = false;
                 bgMusic.muted = false;
                 bgMusic.volume = 1.0;
                 bgMusic.play().then(syncSoundUI).catch(syncSoundUI);
@@ -217,6 +236,7 @@ export const initAudioDirector = () => {
             } else {
                 userMutedBg = true;
                 bgPausedByVideo = false;
+                autoplayBlocked = false;
                 bgMusic.pause();
                 syncSoundUI();
             }
