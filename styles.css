@@ -2487,7 +2487,80 @@ body.theme-light .frame-slot-tag {
     .hero-cta-group .btn { width: 100%; }
 }
 
-/* ---------- 20. Reduced Motion ---------- */
+/* ---------- 20. Floating Background Audio Pill ---------- */
+.sound-pill {
+    position: fixed;
+    right: clamp(1rem, 2.5vw, 1.8rem);
+    bottom: clamp(1rem, 2.5vw, 1.8rem);
+    z-index: 820;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.58rem 1rem;
+    border-radius: 999px;
+    background: rgba(6, 7, 10, 0.78);
+    backdrop-filter: blur(16px) saturate(140%);
+    -webkit-backdrop-filter: blur(16px) saturate(140%);
+    border: 1px solid var(--border-strong);
+    color: var(--ink-secondary);
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.4);
+    transition: border-color 0.25s ease, color 0.25s ease, transform 0.3s var(--ease-out-expo), box-shadow 0.3s ease;
+}
+
+body.theme-light .sound-pill {
+    background: rgba(255, 255, 255, 0.84);
+    box-shadow: 0 12px 30px rgba(13, 15, 20, 0.12);
+}
+
+.sound-pill:hover {
+    color: var(--ink);
+    border-color: var(--accent);
+    transform: translateY(-2px);
+}
+
+.sound-pill.is-playing {
+    color: var(--ink);
+    border-color: color-mix(in srgb, var(--accent) 60%, var(--border-strong));
+    box-shadow: 0 12px 32px rgba(91, 140, 255, 0.22);
+}
+
+.sound-label {
+    font-size: 0.64rem;
+    letter-spacing: 0.12em;
+}
+
+.eq-bars {
+    display: inline-flex;
+    align-items: flex-end;
+    gap: 2.5px;
+    height: 12px;
+    width: 15px;
+}
+
+.eq-bars span {
+    display: block;
+    width: 2.5px;
+    height: 4px;
+    border-radius: 999px;
+    background: currentColor;
+    transition: height 0.2s ease, background-color 0.2s ease;
+}
+
+.sound-pill.is-playing .eq-bars span {
+    background: var(--accent);
+    animation: eqBounce 0.9s ease-in-out infinite;
+}
+
+.sound-pill.is-playing .eq-bars span:nth-child(2) { animation-delay: 0.18s; }
+.sound-pill.is-playing .eq-bars span:nth-child(3) { animation-delay: 0.36s; }
+.sound-pill.is-playing .eq-bars span:nth-child(4) { animation-delay: 0.54s; }
+
+@keyframes eqBounce {
+    0%, 100% { height: 3px; }
+    50% { height: 12px; }
+}
+
+/* ---------- 21. Reduced Motion ---------- */
 @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
 
