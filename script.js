@@ -1,6 +1,6 @@
 /* =====================================================================
-   PREYANSHU SHAH — PORTFOLIO INTERACTIONS & MOTION ENGINE
-   Zero-dependency, 60fps, reduced-motion aware
+   PREYANSHU SHAH — PERSONAL BRAND INTERACTIONS & MOTION ENGINE
+   Zero-dependency, GPU-accelerated, reduced-motion aware
 ===================================================================== */
 
 (() => {
@@ -10,22 +10,20 @@
     const isFinePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
 
     /* ---------- 1. Trigger Cinematic Entrance ---------- */
-    const markLoaded = () => {
-        document.body.classList.add('is-loaded');
-    };
+    const markLoaded = () => document.body.classList.add('is-loaded');
     if (document.readyState === 'complete' || document.readyState === 'interactive') {
         requestAnimationFrame(markLoaded);
     } else {
         window.addEventListener('DOMContentLoaded', () => requestAnimationFrame(markLoaded));
     }
 
-    /* ---------- 2. Theme Toggle (Preserves Local Storage) ---------- */
+    /* ---------- 2. Theme Toggle ---------- */
     const themeToggle = document.querySelector('.theme-toggle');
     const applyTheme = (theme) => {
         document.body.classList.toggle('theme-light', theme === 'light');
         const metaTheme = document.querySelector('meta[name="theme-color"]');
         if (metaTheme) {
-            metaTheme.setAttribute('content', theme === 'light' ? '#F6F6F2' : '#07080B');
+            metaTheme.setAttribute('content', theme === 'light' ? '#F5F5F1' : '#06070A');
         }
     };
 
@@ -46,13 +44,13 @@
         if (!timeEl) return;
         try {
             const now = new Date();
-            const formatter = new Intl.DateTimeFormat('en-GB', {
+            const fmt = new Intl.DateTimeFormat('en-GB', {
                 timeZone: 'Asia/Kathmandu',
                 hour: '2-digit',
                 minute: '2-digit',
                 hour12: false
             });
-            timeEl.textContent = `${formatter.format(now)} NPT`;
+            timeEl.textContent = `${fmt.format(now)} NPT`;
         } catch {
             timeEl.textContent = 'NPT';
         }
@@ -66,16 +64,14 @@
         const ctx = canvas.getContext('2d');
         let width = 0;
         let height = 0;
-        let dpr = 1;
         let rafId = null;
-        let pointer = { x: 0.5, y: 0.45, tx: 0.5, ty: 0.45 };
-
+        const pointer = { x: 0.5, y: 0.45, tx: 0.5, ty: 0.45 };
         const particles = [];
-        const PARTICLE_COUNT = window.innerWidth < 768 ? 28 : 54;
+        const PARTICLE_COUNT = window.innerWidth < 768 ? 26 : 52;
 
         const resize = () => {
             const rect = canvas.parentElement.getBoundingClientRect();
-            dpr = Math.min(window.devicePixelRatio || 1, 2);
+            const dpr = Math.min(window.devicePixelRatio || 1, 2);
             width = rect.width;
             height = rect.height;
             canvas.width = Math.floor(width * dpr);
@@ -89,9 +85,9 @@
                 particles.push({
                     x: Math.random() * width,
                     y: Math.random() * height,
-                    vx: (Math.random() - 0.5) * 0.28,
-                    vy: (Math.random() - 0.5) * 0.28,
-                    r: 1 + Math.random() * 1.6
+                    vx: (Math.random() - 0.5) * 0.25,
+                    vy: (Math.random() - 0.5) * 0.25,
+                    r: 1 + Math.random() * 1.5
                 });
             }
         };
@@ -100,57 +96,52 @@
             const isLight = document.body.classList.contains('theme-light');
             ctx.clearRect(0, 0, width, height);
 
-            // Smooth pointer easing
             pointer.x += (pointer.tx - pointer.x) * 0.05;
             pointer.y += (pointer.ty - pointer.y) * 0.05;
 
             const px = pointer.x * width;
             const py = pointer.y * height;
 
-            // Soft interactive orbital glow following cursor
-            const grad = ctx.createRadialGradient(px, py, 10, px, py, Math.max(width, height) * 0.42);
+            const grad = ctx.createRadialGradient(px, py, 10, px, py, Math.max(width, height) * 0.44);
             if (isLight) {
-                grad.addColorStop(0, 'rgba(45, 91, 255, 0.14)');
-                grad.addColorStop(0.5, 'rgba(104, 66, 255, 0.06)');
-                grad.addColorStop(1, 'rgba(246, 246, 242, 0)');
+                grad.addColorStop(0, 'rgba(45, 91, 255, 0.13)');
+                grad.addColorStop(0.5, 'rgba(104, 66, 255, 0.05)');
+                grad.addColorStop(1, 'rgba(245, 245, 241, 0)');
             } else {
                 grad.addColorStop(0, 'rgba(91, 140, 255, 0.18)');
-                grad.addColorStop(0.45, 'rgba(138, 108, 255, 0.08)');
-                grad.addColorStop(1, 'rgba(7, 8, 11, 0)');
+                grad.addColorStop(0.45, 'rgba(138, 108, 255, 0.09)');
+                grad.addColorStop(1, 'rgba(6, 7, 10, 0)');
             }
             ctx.fillStyle = grad;
             ctx.fillRect(0, 0, width, height);
 
-            // Subtle architectural dot/constellation network
-            const linkDist = width < 768 ? 105 : 145;
+            const linkDist = width < 768 ? 100 : 145;
             for (let i = 0; i < particles.length; i++) {
                 const p = particles[i];
                 p.x += p.vx;
                 p.y += p.vy;
-
                 if (p.x < 0 || p.x > width) p.vx *= -1;
                 if (p.y < 0 || p.y > height) p.vy *= -1;
 
-                // Gentle attraction away from cursor
                 const dx = p.x - px;
                 const dy = p.y - py;
                 const dist = Math.hypot(dx, dy);
                 if (dist < 180 && dist > 1) {
                     const force = (180 - dist) / 180;
-                    p.x += (dx / dist) * force * 0.4;
-                    p.y += (dy / dist) * force * 0.4;
+                    p.x += (dx / dist) * force * 0.35;
+                    p.y += (dy / dist) * force * 0.35;
                 }
 
                 ctx.beginPath();
                 ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-                ctx.fillStyle = isLight ? 'rgba(14, 16, 21, 0.24)' : 'rgba(244, 245, 247, 0.34)';
+                ctx.fillStyle = isLight ? 'rgba(13, 15, 20, 0.22)' : 'rgba(244, 245, 247, 0.34)';
                 ctx.fill();
 
                 for (let j = i + 1; j < particles.length; j++) {
                     const q = particles[j];
                     const d = Math.hypot(p.x - q.x, p.y - q.y);
                     if (d < linkDist) {
-                        const alpha = (1 - d / linkDist) * (isLight ? 0.12 : 0.14);
+                        const alpha = (1 - d / linkDist) * (isLight ? 0.11 : 0.14);
                         ctx.beginPath();
                         ctx.moveTo(p.x, p.y);
                         ctx.lineTo(q.x, q.y);
@@ -170,18 +161,13 @@
         initParticles();
         draw();
 
-        window.addEventListener('resize', () => {
-            resize();
-            initParticles();
-        });
-
+        window.addEventListener('resize', () => { resize(); initParticles(); });
         window.addEventListener('mousemove', (e) => {
             const rect = canvas.getBoundingClientRect();
             pointer.tx = (e.clientX - rect.left) / rect.width;
             pointer.ty = (e.clientY - rect.top) / rect.height;
         }, { passive: true });
 
-        // Pause animation when hero is scrolled out of view for peak performance
         const heroObserver = new IntersectionObserver((entries) => {
             entries.forEach((entry) => {
                 if (entry.isIntersecting) {
@@ -195,7 +181,7 @@
         heroObserver.observe(canvas.parentElement);
     }
 
-    /* ---------- 5. Hero Rotating Role Subtitle ---------- */
+    /* ---------- 5. Hero Rotating Role Headline ---------- */
     const roleItems = document.querySelectorAll('.role-item');
     if (roleItems.length > 1 && !prefersReducedMotion) {
         let currentRole = 0;
@@ -210,7 +196,7 @@
             next.classList.add('is-active');
 
             setTimeout(() => prev.classList.remove('is-exit'), 600);
-        }, 3200);
+        }, 3000);
     }
 
     /* ---------- 6. Custom Cursor Follower ---------- */
@@ -233,9 +219,7 @@
                 document.body.classList.remove('cursor-hidden');
             }, { passive: true });
 
-            document.addEventListener('mouseleave', () => {
-                document.body.classList.add('cursor-hidden');
-            });
+            document.addEventListener('mouseleave', () => document.body.classList.add('cursor-hidden'));
 
             const loopCursor = () => {
                 rx += (mx - rx) * 0.16;
@@ -274,7 +258,7 @@
                 const rect = el.getBoundingClientRect();
                 const x = e.clientX - rect.left - rect.width / 2;
                 const y = e.clientY - rect.top - rect.height / 2;
-                el.style.transform = `translate(${x * 0.18}px, ${y * 0.18}px)`;
+                el.style.transform = `translate(${x * 0.17}px, ${y * 0.17}px)`;
             });
             el.addEventListener('mouseleave', () => {
                 el.style.transform = '';
@@ -282,23 +266,69 @@
         });
     }
 
-    /* ---------- 8. Header Scroll State & Progress Hairline ---------- */
+    /* ---------- 8. Unified Scroll Engine (Header, Progress, Parallax, Timeline Spine) ---------- */
     const header = document.getElementById('site-header');
     const progressBar = document.querySelector('.scroll-progress-bar');
+    const heroParallaxEls = document.querySelectorAll('[data-parallax]');
+    const projectParallaxImgs = document.querySelectorAll('.case-media .parallax-img');
+    const timelineEl = document.getElementById('interactive-timeline');
+    const timelineSpineFill = document.getElementById('timeline-spine-fill');
+    let scrollTicking = false;
 
-    const handleScroll = () => {
+    const updateScrollEffects = () => {
         const y = window.scrollY;
-        if (header) {
-            header.classList.toggle('is-scrolled', y > 40);
-        }
+        const vh = window.innerHeight;
+
+        if (header) header.classList.toggle('is-scrolled', y > 40);
+
         if (progressBar) {
-            const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+            const docHeight = document.documentElement.scrollHeight - vh;
             const pct = docHeight > 0 ? Math.min(100, (y / docHeight) * 100) : 0;
             progressBar.style.width = `${pct}%`;
         }
+
+        if (!prefersReducedMotion) {
+            // Subtle hero depth shift
+            if (y < vh * 1.2) {
+                heroParallaxEls.forEach((el) => {
+                    const factor = parseFloat(el.dataset.parallax || '0');
+                    el.style.transform = `translate3d(0, ${y * factor}px, 0)`;
+                });
+            }
+
+            // Smooth vertical parallax on case study images
+            projectParallaxImgs.forEach((img) => {
+                const rect = img.parentElement.getBoundingClientRect();
+                if (rect.bottom > -60 && rect.top < vh + 60) {
+                    const progress = (rect.top + rect.height / 2 - vh / 2) / vh;
+                    const offsetPct = -6 + progress * 5.5;
+                    img.style.setProperty('--py', `${offsetPct.toFixed(2)}%`);
+                }
+            });
+
+            // Scroll-drawn timeline spine fill
+            if (timelineEl && timelineSpineFill) {
+                const rect = timelineEl.getBoundingClientRect();
+                const start = vh * 0.78;
+                const progress = (start - rect.top) / (rect.height + vh * 0.15);
+                const clamped = Math.max(0, Math.min(1, progress));
+                timelineSpineFill.style.transform = `scaleY(${clamped.toFixed(3)})`;
+            }
+        }
+
+        scrollTicking = false;
     };
-    handleScroll();
-    window.addEventListener('scroll', handleScroll, { passive: true });
+
+    const requestScrollUpdate = () => {
+        if (!scrollTicking) {
+            scrollTicking = true;
+            requestAnimationFrame(updateScrollEffects);
+        }
+    };
+
+    updateScrollEffects();
+    window.addEventListener('scroll', requestScrollUpdate, { passive: true });
+    window.addEventListener('resize', requestScrollUpdate, { passive: true });
 
     /* ---------- 9. Active Navigation Section Tracking ---------- */
     const navLinks = document.querySelectorAll('.nav-link');
@@ -336,10 +366,7 @@
             setMenuOpen(!document.body.classList.contains('menu-open'));
         });
     }
-
-    mobileLinks.forEach((link) => {
-        link.addEventListener('click', () => setMenuOpen(false));
-    });
+    mobileLinks.forEach((link) => link.addEventListener('click', () => setMenuOpen(false)));
 
     /* ---------- 11. Scroll Reveal Animations ---------- */
     const revealEls = document.querySelectorAll('.reveal-up');
@@ -353,18 +380,17 @@
                     revealObserver.unobserve(entry.target);
                 }
             });
-        }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+        }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
 
         revealEls.forEach((el) => revealObserver.observe(el));
     }
 
-    /* ---------- 12. Skills Category Filtering & Spotlight ---------- */
+    /* ---------- 12. Tech Stack Filtering, Spotlight & Icon Fallback ---------- */
     const filterButtons = document.querySelectorAll('.filter-btn');
     const skillItems = document.querySelectorAll('.skill-item');
+    const coreCards = document.querySelectorAll('.core-card');
     const allCountBadge = document.querySelector('.filter-btn[data-filter="all"] .filter-count');
-    if (allCountBadge) {
-        allCountBadge.textContent = String(skillItems.length);
-    }
+    if (allCountBadge) allCountBadge.textContent = String(skillItems.length);
 
     filterButtons.forEach((btn) => {
         btn.addEventListener('click', () => {
@@ -383,21 +409,20 @@
     });
 
     if (isFinePointer) {
-        skillItems.forEach((item) => {
-            item.addEventListener('mousemove', (e) => {
-                const rect = item.getBoundingClientRect();
-                item.style.setProperty('--mx', `${e.clientX - rect.left}px`);
-                item.style.setProperty('--my', `${e.clientY - rect.top}px`);
+        [...coreCards, ...skillItems].forEach((card) => {
+            card.addEventListener('mousemove', (e) => {
+                const rect = card.getBoundingClientRect();
+                card.style.setProperty('--mx', `${e.clientX - rect.left}px`);
+                card.style.setProperty('--my', `${e.clientY - rect.top}px`);
             });
         });
     }
 
-    // Graceful icon fallback if any external CDN icon fails to load
-    skillItems.forEach((item) => {
-        const img = item.querySelector('img');
+    [...coreCards, ...skillItems].forEach((card) => {
+        const img = card.querySelector('img');
         if (!img) return;
         img.addEventListener('error', () => {
-            const name = item.querySelector('.skill-name')?.textContent?.trim() || '??';
+            const name = card.querySelector('.skill-name, .core-name')?.textContent?.trim() || '??';
             const glyph = document.createElement('span');
             glyph.className = 'skill-glyph';
             glyph.setAttribute('aria-hidden', 'true');
@@ -406,11 +431,11 @@
         }, { once: true });
     });
 
-    /* ---------- 13. Segmented Tabs with Sliding Pill ---------- */
+    /* ---------- 13. Interactive Timeline Filter Tabs ---------- */
     const tabGroup = document.querySelector('.segmented-tabs');
     const segTabs = document.querySelectorAll('.seg-tab');
     const tabSlider = document.querySelector('.tab-slider');
-    const timelinePanels = document.querySelectorAll('.timeline-panel');
+    const timelineEntries = document.querySelectorAll('.tl-entry');
 
     const moveTabSlider = (activeTab) => {
         if (!tabSlider || !tabGroup || !activeTab) return;
@@ -418,18 +443,15 @@
         tabSlider.style.transform = `translateX(${activeTab.offsetLeft}px)`;
     };
 
-    const activeInitTab = document.querySelector('.seg-tab.is-active');
-    if (activeInitTab) {
-        // Measure after fonts settle
-        requestAnimationFrame(() => moveTabSlider(activeInitTab));
-        window.addEventListener('resize', () => {
-            moveTabSlider(document.querySelector('.seg-tab.is-active'));
-        });
+    const initActiveTab = document.querySelector('.seg-tab.is-active');
+    if (initActiveTab) {
+        requestAnimationFrame(() => moveTabSlider(initActiveTab));
+        window.addEventListener('resize', () => moveTabSlider(document.querySelector('.seg-tab.is-active')));
     }
 
     segTabs.forEach((tab) => {
         tab.addEventListener('click', () => {
-            const targetId = tab.dataset.target;
+            const kind = tab.dataset.timelineFilter;
             segTabs.forEach((t) => {
                 const isActive = t === tab;
                 t.classList.toggle('is-active', isActive);
@@ -437,11 +459,12 @@
             });
             moveTabSlider(tab);
 
-            timelinePanels.forEach((panel) => {
-                const isActive = panel.id === targetId;
-                panel.classList.toggle('is-active', isActive);
-                panel.toggleAttribute('hidden', !isActive);
+            timelineEntries.forEach((entry) => {
+                const show = kind === 'all' || entry.dataset.kind === kind;
+                entry.classList.toggle('is-hidden', !show);
             });
+
+            requestAnimationFrame(updateScrollEffects);
         });
     });
 
@@ -454,6 +477,7 @@
             image: 'assets/project-bookery.jpg',
             alt: 'Bookery online bookstore and library management platform showcase',
             desc: 'Created an online platform for book purchases and library management, featuring user reviews, secure payments, and real-time inventory tracking.',
+            contrib: 'Built the end-to-end platform combining ASP.NET Core backend services, a React.js storefront, and PostgreSQL inventory tracking.',
             highlights: [
                 'Full-stack architecture pairing an ASP.NET Core backend with a React.js frontend and PostgreSQL database.',
                 'Supports both online book purchases and organized library management workflows.',
@@ -468,6 +492,7 @@
             image: 'assets/project-kurash.jpg',
             alt: 'Kurash Championship Scoreboard App live broadcast showcase',
             desc: 'Developed a real-time score analysis and broadcasting system for the Kurash Championship, integrating live data management with Supabase.',
+            contrib: 'Engineered the Flutter scoring and broadcast interface integrated with Supabase for live championship data synchronization.',
             highlights: [
                 'Real-time score analysis and live broadcasting built for tournament match tracking.',
                 'Supabase backend handles live data management and instant scoreboard updates.',
@@ -482,6 +507,7 @@
             image: 'assets/project-yatra.jpg',
             alt: 'Yatra App vehicle rental and guide booking mobile application showcase',
             desc: 'Designed a vehicle rental app offering features like destination search, local guide hiring, listing own vehicles, and specific searches.',
+            contrib: 'Designed and implemented the mobile experience with destination filtering, guide booking, and owner vehicle listings backed by Django and MySQL.',
             highlights: [
                 'Destination-driven search experience with tailored filters for specific travel needs.',
                 'Enables users to hire local guides and list their own vehicles for rental.',
@@ -496,6 +522,7 @@
             image: 'assets/project-cloth-manager.jpg',
             alt: 'Cloth Manager clothing inventory and sales mobile app showcase',
             desc: 'Built a mobile app to manage clothing stock, including features like inventory tracking and sales management.',
+            contrib: 'Developed mobile stock-tracking and sales management flows connected to a Django and MySQL backend.',
             highlights: [
                 'Streamlines clothing retail operations with structured stock and inventory tracking.',
                 'Includes daily sales management workflows designed for quick mobile use.',
@@ -510,6 +537,7 @@
             image: 'assets/project-monitor-ecom.jpg',
             alt: 'E-commerce for Monitor shopping platform showcase',
             desc: 'Implemented an online shopping platform to manage monitor inventory, including user authentication and order processing.',
+            contrib: 'Implemented user authentication, monitor catalog/inventory control, and order processing using Java, JSP, JSTL, and MySQL.',
             highlights: [
                 'Handles user authentication, monitor inventory management, and end-to-end order processing.',
                 'Server-rendered web application built with Java, JSP, and JSTL.',
@@ -524,6 +552,7 @@
             image: 'assets/project-smart-street-light.jpg',
             alt: 'Smart Street Light automated IoT lighting system showcase',
             desc: 'Developed a system that automatically controls street lights based on ambient light and object detection, improving energy efficiency.',
+            contrib: 'Built the Arduino automation logic integrating LDR ambient sensing and IR/LIDAR object detection for energy-efficient lighting control.',
             highlights: [
                 'Combines ambient light sensing (LDR) with object detection using IR/LIDAR sensors.',
                 'Arduino-controlled automation reduces unnecessary power usage.',
@@ -539,6 +568,7 @@
     const modalCategory = document.getElementById('modal-category');
     const modalTitle = document.getElementById('modal-title');
     const modalDesc = document.getElementById('modal-desc');
+    const modalContrib = document.getElementById('modal-contrib');
     const modalHighlights = document.getElementById('modal-highlights');
     const modalTags = document.getElementById('modal-tags');
     let lastFocused = null;
@@ -554,6 +584,7 @@
         modalCategory.textContent = data.category;
         modalTitle.textContent = data.title;
         modalDesc.textContent = data.desc;
+        if (modalContrib) modalContrib.textContent = data.contrib;
 
         modalHighlights.innerHTML = '';
         data.highlights.forEach((point) => {
@@ -582,9 +613,7 @@
         modal.classList.remove('is-open');
         modal.setAttribute('aria-hidden', 'true');
         document.body.classList.remove('modal-open');
-        if (lastFocused && typeof lastFocused.focus === 'function') {
-            lastFocused.focus();
-        }
+        if (lastFocused && typeof lastFocused.focus === 'function') lastFocused.focus();
     };
 
     document.querySelectorAll('.open-modal-btn, .case-media').forEach((trigger) => {
@@ -600,9 +629,7 @@
         }
     });
 
-    document.querySelectorAll('[data-close-modal]').forEach((el) => {
-        el.addEventListener('click', closeModal);
-    });
+    document.querySelectorAll('[data-close-modal]').forEach((el) => el.addEventListener('click', closeModal));
 
     window.addEventListener('keydown', (e) => {
         if (e.key === 'Escape') {
@@ -622,7 +649,6 @@
             try {
                 await navigator.clipboard.writeText(email);
             } catch {
-                // Fallback for non-HTTPS or restricted contexts
                 const textarea = document.createElement('textarea');
                 textarea.value = email;
                 textarea.style.position = 'fixed';
@@ -641,5 +667,72 @@
                 if (copyText) copyText.textContent = 'Copy Email';
             }, 2200);
         });
+    }
+
+    /* ---------- 16. Beyond the Code — Storytelling Video Controls ---------- */
+    const storyVideo = document.getElementById('storytelling-video');
+    const playBtn = document.getElementById('video-toggle-play');
+    const muteBtn = document.getElementById('video-toggle-mute');
+
+    if (storyVideo) {
+        const vpLabel = playBtn?.querySelector('.vp-label');
+        const vmLabel = muteBtn?.querySelector('.vm-label');
+        let userPaused = prefersReducedMotion;
+
+        const syncPlayUI = () => {
+            const paused = storyVideo.paused;
+            if (vpLabel) vpLabel.textContent = paused ? 'Play' : 'Pause';
+            if (playBtn) {
+                playBtn.setAttribute('aria-pressed', paused ? 'true' : 'false');
+                playBtn.setAttribute('aria-label', paused ? 'Play video' : 'Pause video');
+            }
+        };
+
+        const syncMuteUI = () => {
+            const muted = storyVideo.muted;
+            if (vmLabel) vmLabel.textContent = muted ? 'Unmute' : 'Mute';
+            if (muteBtn) {
+                muteBtn.setAttribute('aria-pressed', muted ? 'true' : 'false');
+                muteBtn.setAttribute('aria-label', muted ? 'Unmute video' : 'Mute video');
+            }
+        };
+
+        if (prefersReducedMotion) {
+            storyVideo.pause();
+            storyVideo.removeAttribute('autoplay');
+        }
+        syncPlayUI();
+        syncMuteUI();
+
+        playBtn?.addEventListener('click', () => {
+            if (storyVideo.paused) {
+                userPaused = false;
+                storyVideo.play().catch(() => {});
+            } else {
+                userPaused = true;
+                storyVideo.pause();
+            }
+            syncPlayUI();
+        });
+
+        muteBtn?.addEventListener('click', () => {
+            storyVideo.muted = !storyVideo.muted;
+            syncMuteUI();
+        });
+
+        storyVideo.addEventListener('play', syncPlayUI);
+        storyVideo.addEventListener('pause', syncPlayUI);
+
+        // Pause off-screen for smooth performance
+        const videoObserver = new IntersectionObserver((entries) => {
+            entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                    if (!userPaused) storyVideo.play().catch(() => {});
+                } else if (!storyVideo.paused) {
+                    storyVideo.pause();
+                }
+            });
+        }, { threshold: 0.25 });
+        videoObserver.observe(storyVideo);
     }
 })();
