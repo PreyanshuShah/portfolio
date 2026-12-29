@@ -3,325 +3,818 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Developer Portfolio</title>
-    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Unbounded:wght@400;600;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+    <title>Preyanshu Shah — Full-Stack Developer &amp; Visual Maker</title>
+    <meta name="description" content="Portfolio of Preyanshu Shah — Full-Stack Developer based in Dharan, Nepal, crafting intentional web and mobile experiences with React, Next.js, Flutter, Node.js, ASP.NET Core, and Django.">
+    <meta name="author" content="Preyanshu Shah">
+    <meta property="og:title" content="Preyanshu Shah — Full-Stack Developer &amp; Visual Maker">
+    <meta property="og:description" content="Crafting fast, intentional web &amp; mobile experiences and visual stories from Dharan, Nepal.">
+    <meta property="og:type" content="website">
+    <meta name="theme-color" content="#07080B">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2307080B'/%3E%3Crect x='2' y='2' width='60' height='60' rx='12' fill='none' stroke='%235B8CFF' stroke-opacity='0.45' stroke-width='2'/%3E%3Ctext x='32' y='41' text-anchor='middle' font-family='sans-serif' font-weight='800' font-size='26' fill='%23F4F5F7'%3EPS%3C/text%3E%3C/svg%3E">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Unbounded:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-    <div class="code-rain" aria-hidden="true"></div>
-    <div class="container">
-        <header>
-            <button class="theme-toggle" type="button" aria-label="Toggle light and dark mode">
-                <span class="dot" aria-hidden="true"></span>
-                <span class="label">Light Mode</span>
-            </button>
-            <h1 class="glitch-text" data-text="Preyanshu Shah">Preyanshu Shah</h1>
-            <p class="tagline">Full-Stack Developer crafting <span class="accent">digital experiences</span></p>
-            <div class="location-row" aria-label="Location">
-                <svg class="location-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-                    <path d="M12 2.25c-4.3 0-7.75 3.45-7.75 7.75 0 5.54 7.06 11.4 7.36 11.65a.6.6 0 0 0 .78 0c.3-.25 7.36-6.11 7.36-11.65 0-4.3-3.45-7.75-7.75-7.75zm0 11.3a3.55 3.55 0 1 1 0-7.1 3.55 3.55 0 0 1 0 7.1z"></path>
-                </svg>
-                <span>Dharan, Sunsari</span>
-            </div>
-        </header>
+    <a class="skip-link" href="#main-content">Skip to content</a>
 
-        <nav>
-            <ul class="nav-links">
-                <li><a href="#about">About</a></li>
-                <li><a href="#skills">Skills</a></li>
-                <li><a href="#projects">Projects</a></li>
-                <li><a href="#experience-education">Experience & Education</a></li>
-                <li><a href="#contact">Contact</a></li>
+    <!-- Atmospheric Film Grain & Subtle Radial Vignette -->
+    <div class="grain-overlay" aria-hidden="true"></div>
+    <div class="ambient-glow" aria-hidden="true"></div>
+
+    <!-- Custom Interactive Cursor (Fine Pointer Only) -->
+    <div class="cursor-dot" aria-hidden="true"></div>
+    <div class="cursor-ring" aria-hidden="true"><span class="cursor-label"></span></div>
+
+    <!-- Scroll Progress Hairline -->
+    <div class="scroll-progress" aria-hidden="true">
+        <span class="scroll-progress-bar"></span>
+    </div>
+
+    <!-- Fixed Minimal Navigation -->
+    <header class="site-header" id="site-header">
+        <div class="header-inner">
+            <a href="#hero" class="brand-mark" aria-label="Preyanshu Shah — Home">
+                <span class="brand-monogram">PS<span class="accent-dot">.</span></span>
+                <span class="brand-name">Preyanshu Shah</span>
+            </a>
+
+            <nav class="primary-nav" aria-label="Primary Navigation">
+                <ul class="nav-list">
+                    <li><a href="#about" class="nav-link" data-section="about">About</a></li>
+                    <li><a href="#skills" class="nav-link" data-section="skills">Stack</a></li>
+                    <li><a href="#projects" class="nav-link" data-section="projects">Work</a></li>
+                    <li><a href="#experience" class="nav-link" data-section="experience">Experience</a></li>
+                    <li><a href="#contact" class="nav-link" data-section="contact">Contact</a></li>
+                </ul>
+            </nav>
+
+            <div class="header-actions">
+                <button class="theme-toggle" type="button" aria-label="Toggle color theme" title="Toggle light and dark theme">
+                    <span class="theme-icon" aria-hidden="true">
+                        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="12" cy="12" r="4"></circle>
+                            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+                        </svg>
+                        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                        </svg>
+                    </span>
+                </button>
+                <a href="#contact" class="header-cta magnetic">Let’s Talk</a>
+                <button class="menu-toggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobile-menu">
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Full-Screen Editorial Mobile Menu -->
+    <div class="mobile-menu" id="mobile-menu" aria-hidden="true">
+        <div class="mobile-menu-inner">
+            <ul class="mobile-nav-list">
+                <li><a href="#about" class="mobile-nav-link"><span class="mono-idx">01</span>About</a></li>
+                <li><a href="#skills" class="mobile-nav-link"><span class="mono-idx">02</span>Stack</a></li>
+                <li><a href="#projects" class="mobile-nav-link"><span class="mono-idx">03</span>Selected Work</a></li>
+                <li><a href="#experience" class="mobile-nav-link"><span class="mono-idx">04</span>Experience</a></li>
+                <li><a href="#contact" class="mobile-nav-link"><span class="mono-idx">05</span>Contact</a></li>
             </ul>
-        </nav>
-
-        <section id="about" class="about">
-            <div class="about-content">
-                <h2>About Me</h2>
-                <p>
-                    I'm a passionate software developer who loves building things that live on the internet.
-                    Whether it's websites, applications, or anything in between, I enjoy turning ideas into reality through code.
-                </p>
-                <p>
-                    My focus is on writing clean, efficient code and creating intuitive user experiences.
-                    I'm constantly learning new technologies and pushing the boundaries of what's possible on the web.
-                </p>
-                <p>
-                    I also create <span class="accent">lifestyle content</span>—capturing everyday moments, travel, and personal growth through photos and short videos.
-                </p>
-                <a class="cv-link" href="cv preyanshu shah.pdf" target="_blank" rel="noopener" download>Download CV</a>
+            <div class="mobile-menu-footer">
+                <a href="mailto:preyanshushah@gmail.com" class="mobile-email">preyanshushah@gmail.com</a>
+                <div class="mobile-socials">
+                    <a href="https://github.com/PreyanshuShah" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+                    <a href="https://www.linkedin.com/in/preyanshu-shah-b58408266/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+                    <a href="https://instagram.com/preyanshu_shah" target="_blank" rel="noopener noreferrer">Instagram ↗</a>
+                </div>
             </div>
-            <div class="about-visual">
-                <div class="code-block">
-                    <div class="code-line"><span class="keyword">const</span> <span class="function">developer</span> = {</div>
-                    <div class="code-line">  name: <span class="string">"Preyanshu Shah"</span>,</div>
-                    <div class="code-line">  role: <span class="string">"Full-Stack Developer"</span>,</div>
-                  
-                    <div class="code-line">  passion: <span class="string">"Building cool stuff"</span>,</div>
-                
-                    <div class="code-line">  status: <span class="string">"Always learning"</span></div>
-                    <div class="code-line">};</div>
-                    <div class="code-line"><span class="comment">// Let's build something amazing!</span></div>
+        </div>
+    </div>
+
+    <main id="main-content">
+        <!-- HERO SECTION -->
+        <section id="hero" class="hero">
+            <canvas class="hero-canvas" id="hero-canvas" aria-hidden="true"></canvas>
+
+            <div class="hero-inner shell">
+                <!-- Top Editorial Metadata Bar -->
+                <div class="hero-meta hero-stagger">
+                    <div class="availability-pill">
+                        <span class="pulse-dot" aria-hidden="true"></span>
+                        <span>Open to internships &amp; freelance</span>
+                    </div>
+                    <div class="meta-coords">
+                        <span class="mono">DHARAN, NEPAL</span>
+                        <span class="meta-sep" aria-hidden="true">/</span>
+                        <span class="mono" id="local-time">--:-- NPT</span>
+                    </div>
+                </div>
+
+                <!-- Monumental Asymmetric Hero Lockup -->
+                <div class="hero-stage">
+                    <div class="hero-headline-wrap">
+                        <p class="hero-eyebrow hero-stagger">
+                            <span class="role-rotator" aria-live="polite">
+                                <span class="role-item is-active">Full-Stack Developer</span>
+                                <span class="role-item">Flutter &amp; React Builder</span>
+                                <span class="role-item">ASP.NET &amp; Node Engineer</span>
+                                <span class="role-item">Lifestyle Content Creator</span>
+                            </span>
+                        </p>
+                        <h1 class="hero-title" aria-label="Preyanshu Shah">
+                            <span class="line-mask"><span class="line-inner">PREYANSHU</span></span>
+                            <span class="line-mask"><span class="line-inner title-row-2"><span class="title-outline">SHAH</span><span class="title-accent-mark" aria-hidden="true">®</span></span></span>
+                        </h1>
+                    </div>
+
+                    <div class="hero-aside hero-stagger">
+                        <p class="hero-statement">
+                            Engineering clean, scalable <span class="text-highlight">digital experiences</span> across web and mobile—paired with visual storytelling through photos and short videos.
+                        </p>
+                        <div class="hero-cta-group">
+                            <a href="#projects" class="btn btn-primary magnetic" data-cursor="VIEW">
+                                <span>Explore Work</span>
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <path d="M12 5v14M5 12l7 7 7-7"></path>
+                                </svg>
+                            </a>
+                            <a href="#contact" class="btn btn-ghost magnetic">Get in Touch</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Bottom Anchored Hero Bar -->
+                <div class="hero-footer hero-stagger">
+                    <div class="hero-socials" aria-label="Social links">
+                        <a href="https://github.com/PreyanshuShah" target="_blank" rel="noopener noreferrer" class="social-text-link">GitHub ↗</a>
+                        <a href="https://www.linkedin.com/in/preyanshu-shah-b58408266/" target="_blank" rel="noopener noreferrer" class="social-text-link">LinkedIn ↗</a>
+                        <a href="https://instagram.com/preyanshu_shah" target="_blank" rel="noopener noreferrer" class="social-text-link">Instagram ↗</a>
+                        <a href="mailto:preyanshushah@gmail.com" class="social-text-link">Email ↗</a>
+                    </div>
+
+                    <a href="#about" class="scroll-indicator" aria-label="Scroll to About section">
+                        <span class="mono">SCROLL</span>
+                        <span class="scroll-track" aria-hidden="true"><span class="scroll-thumb"></span></span>
+                    </a>
                 </div>
             </div>
         </section>
 
-        <section id="skills" class="skills">
-            <h2 class="section-title">Skills</h2>
-            <div class="skills-grid">
-                <div class="skill-card">
-                    <img src="https://cdn.simpleicons.org/react/61dafb" alt="" aria-hidden="true">
-                    <span>React Native</span>
-                
-                </div>
-                <div class="skill-card">
-                    <img src="https://cdn.simpleicons.org/dotnet/512bd4" alt="" aria-hidden="true">
-                    <span>ASP.NET</span>
-                </div>
-                <div class="skill-card">
-                    <img src="https://cdn.simpleicons.org/nodedotjs/339933" alt="" aria-hidden="true">
-                    <span>Node.js</span>
-                </div>
-                <div class="skill-card">
-                    <img src="https://cdn.simpleicons.org/express/ffffff" alt="" aria-hidden="true">
-                    <span>Express.js</span>
-                </div>
-                <div class="skill-card">
-                    <img src="https://cdn.simpleicons.org/javascript/f7df1e" alt="" aria-hidden="true">
-                    <span>JavaScript</span>
-                </div>
-                <div class="skill-card">
-                    <img src="https://cdn.simpleicons.org/typescript/3178c6" alt="" aria-hidden="true">
-                    <span>TypeScript</span>
-                </div>
-                <div class="skill-card">
-                    <img src="https://cdn.simpleicons.org/mysql/4479a1" alt="" aria-hidden="true">
-                    <span>MySQL</span>
-                </div>
-                <div class="skill-card">
-                    <img src="https://cdn.simpleicons.org/prisma/ffffff" alt="" aria-hidden="true">
-                    <span>Prisma</span>
-                </div>
-                <div class="skill-card">
-                    <img src="https://cdn.simpleicons.org/zustand/ffffff" alt="" aria-hidden="true">
-                    <span>Zustand</span>
-                </div>
-                <div class="skill-card">
-                    <img src="https://cdn.simpleicons.org/react/61dafb" alt="" aria-hidden="true">
-                    <span>React.js</span>
-                </div>
-                <div class="skill-card">
-                    <img src="https://cdn.simpleicons.org/amazonaws/ff9900" alt="" aria-hidden="true">
-                    <span>AWS</span>
-                </div>
-                <div class="skill-card">
-                    <img src="https://cdn.simpleicons.org/tailwindcss/06b6d4" alt="" aria-hidden="true">
-                    <span>Tailwind CSS</span>
-                </div>
-                <div class="skill-card">
-                    <img src="https://cdn.simpleicons.org/nextdotjs/ffffff" alt="" aria-hidden="true">
-                    <span>Next.js</span>
-                </div>
-                <div class="skill-card">
-                    <img src="https://cdn.simpleicons.org/postgresql/4169e1" alt="" aria-hidden="true">
-                    <span>PostgreSQL</span>
-                </div>
-                <div class="skill-card">
-                    <img src="https://cdn.simpleicons.org/mongodb/47a248" alt="" aria-hidden="true">
-                    <span>MongoDB</span>
-                </div>
-                <div class="skill-card">
-                    <img src="https://cdn.simpleicons.org/firebase/ffca28" alt="" aria-hidden="true">
-                    <span>Firebase</span>
-                </div>
-                <div class="skill-card">
-                    <img src="https://cdn.simpleicons.org/git/f05032" alt="" aria-hidden="true">
-                    <span>Git</span>
-                </div>
-                <div class="skill-card">
-                    <img src="https://cdn.simpleicons.org/github/ffffff" alt="" aria-hidden="true">
-                    <span>GitHub</span>
-                </div>
-                <div class="skill-card">
-                    <img src="https://cdn.simpleicons.org/vercel/ffffff" alt="" aria-hidden="true">
-                    <span>Vercel</span>
-                </div>
-                <div class="skill-card">
-                    <img src="https://cdn.simpleicons.org/netlify/00c7b7" alt="" aria-hidden="true">
-                    <span>Netlify</span>
-                </div>
-                <div class="skill-card">
-                    <img src="https://cdn.simpleicons.org/postman/ff6c37" alt="" aria-hidden="true">
-                    <span>Postman</span>
-                </div>
-                <div class="skill-card">
-                    <img src="https://cdn.simpleicons.org/jest/c21325" alt="" aria-hidden="true">
-                    <span>Jest</span>
-                </div>
-                
-                <div class="skill-card">
-                    <img src="https://cdn.simpleicons.org/docker/2496ed" alt="" aria-hidden="true">
-                    <span>Docker</span>
-                </div>
-                <div class="skill-card">
-                    <img src="https://cdn.simpleicons.org/python/3776ab" alt="" aria-hidden="true">
-                    <span>Python</span>
-                </div>
-                <div class="skill-card">
-                    <img src="https://cdn.simpleicons.org/railway/ffffff" alt="" aria-hidden="true">
-                    <span>Railway</span>
-                </div>
+        <!-- MARQUEE RIBBON (Subtle Kinetic Divider) -->
+        <div class="marquee-band" aria-hidden="true">
+            <div class="marquee-track">
+                <span>FULL-STACK DEVELOPMENT</span><span class="marquee-dot">✦</span>
+                <span>MOBILE APPS</span><span class="marquee-dot">✦</span>
+                <span>UI ARCHITECTURE</span><span class="marquee-dot">✦</span>
+                <span>CLEAN CODE</span><span class="marquee-dot">✦</span>
+                <span>VISUAL STORYTELLING</span><span class="marquee-dot">✦</span>
+                <span>FULL-STACK DEVELOPMENT</span><span class="marquee-dot">✦</span>
+                <span>MOBILE APPS</span><span class="marquee-dot">✦</span>
+                <span>UI ARCHITECTURE</span><span class="marquee-dot">✦</span>
+                <span>CLEAN CODE</span><span class="marquee-dot">✦</span>
+                <span>VISUAL STORYTELLING</span><span class="marquee-dot">✦</span>
             </div>
-            
-        </section>
+        </div>
 
-        <section id="projects" class="projects">
-            <h2 class="section-title">Featured Projects</h2>
-            <div class="projects-grid">
-                <div class="project-card">
-                    <span class="project-number">01</span>
-                    <h3>Smart Street Light</h3>
-                    <p>Developed a system that automatically controls street lights based on ambient light and object detection, improving energy efficiency.</p>
-                    <div class="project-tags">
-                        <span class="project-tag">IR/LIDAR Sensors</span>
-                        <span class="project-tag">LDR</span>
-                        <span class="project-tag">Arduino</span>
-                    </div>
+        <!-- ABOUT SECTION -->
+        <section id="about" class="section about-section">
+            <div class="shell">
+                <div class="section-header reveal-up">
+                    <span class="section-index mono">01 / ABOUT</span>
+                    <span class="section-rule" aria-hidden="true"></span>
                 </div>
 
-                <div class="project-card">
-                    <span class="project-number">02</span>
-                    <h3>E-commerce for Monitor</h3>
-                    <p>Implemented an online shopping platform to manage monitor inventory, including user authentication and order processing.</p>
-                    <div class="project-tags">
-                        <span class="project-tag">Java</span>
-                        <span class="project-tag">JSTL</span>
-                        <span class="project-tag">JSP</span>
-                        <span class="project-tag">MySQL</span>
+                <div class="about-grid">
+                    <div class="about-lead-col reveal-up">
+                        <h2 class="editorial-heading">
+                            Turning ideas into clean, scalable software—and everyday moments into <span class="text-gradient">visual stories.</span>
+                        </h2>
+                        <div class="about-cta-wrap">
+                            <a href="cv preyanshu shah.pdf" target="_blank" rel="noopener noreferrer" download class="btn btn-outline magnetic">
+                                <span>Download CV</span>
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                                    <polyline points="7 10 12 15 17 10"></polyline>
+                                    <line x1="12" y1="15" x2="12" y2="3"></line>
+                                </svg>
+                            </a>
+                        </div>
                     </div>
-                </div>
 
+                    <div class="about-detail-col reveal-up">
+                        <p class="about-copy">
+                            I’m a passionate software developer who loves building things that live on the internet. Whether it’s responsive websites, mobile applications, or backend systems, I enjoy turning ideas into reality through thoughtful code.
+                        </p>
+                        <p class="about-copy">
+                            My focus is on writing clean, efficient code and creating intuitive user experiences. I’m constantly learning new technologies and exploring better ways to solve real-world technical problems.
+                        </p>
+                        <p class="about-copy">
+                            Beyond engineering, I create <span class="text-highlight">lifestyle content</span>—capturing everyday moments, travel, and personal growth through photos and short videos.
+                        </p>
 
-
-                <div class="project-card">
-                    <span class="project-number">03</span>
-                    <h3>Cloth Manager</h3>
-                    <p>Built a mobile app to manage clothing stock, including features like inventory tracking and sales management.</p>
-                    <div class="project-tags">
-                        <span class="project-tag">Flutter</span>
-                        <span class="project-tag">Django</span>
-                        <span class="project-tag">MySQL</span>
-                    </div>
-                </div>
-
-                <div class="project-card">
-                    <span class="project-number">04</span>
-                    <h3>Kurash Championship Scoreboard App</h3>
-                    <p>Developed a real-time score analysis and broadcasting system for the Kurash Championship, integrating live data management with Supabase.</p>
-                    <div class="project-tags">
-                        <span class="project-tag">Flutter</span>
-                        <span class="project-tag">Supabase</span>
-                    </div>
-                </div>
-
-                <div class="project-card">
-                    <span class="project-number">05</span>
-                    <h3>Yatra App</h3>
-                    <p>Designed a vehicle rental app offering features like destination search, local guide hiring, listing own vehicles, and specific searches.</p>
-                    <div class="project-tags">
-                        <span class="project-tag">Flutter</span>
-                        <span class="project-tag">Django</span>
-                        <span class="project-tag">MySQL</span>
-                    </div>
-                </div>
-
-                <div class="project-card">
-                    <span class="project-number">06</span>
-                    <h3>Bookery</h3>
-                    <p>Created an online platform for book purchases and library management, featuring user reviews, secure payments, and real-time inventory tracking.</p>
-                    <div class="project-tags">
-                        <span class="project-tag">ASP.NET Core</span>
-                        <span class="project-tag">React.js</span>
-                        <span class="project-tag">PostgreSQL</span>
+                        <dl class="identity-ledger">
+                            <div class="ledger-row">
+                                <dt class="mono">BASED IN</dt>
+                                <dd>Dharan, Sunsari, Nepal</dd>
+                            </div>
+                            <div class="ledger-row">
+                                <dt class="mono">DEGREE</dt>
+                                <dd>BSc (Hons) Computing — Itahari International College</dd>
+                            </div>
+                            <div class="ledger-row">
+                                <dt class="mono">PAST ROLE</dt>
+                                <dd>Flutter Intern at CS Nepal</dd>
+                            </div>
+                            <div class="ledger-row">
+                                <dt class="mono">INTERESTS</dt>
+                                <dd>Designing, Problem Solving, Travel &amp; Visual Content</dd>
+                            </div>
+                        </dl>
                     </div>
                 </div>
             </div>
         </section>
 
-        <section id="experience-education" class="experience">
-            <h2 class="section-title">Experience</h2>
-            <div class="experience-tabs" role="tablist" aria-label="Experience tabs">
-                <button class="tab-button active" type="button" role="tab" aria-selected="true" aria-controls="tab-work" data-target="tab-work">Work</button>
-                <button class="tab-button" type="button" role="tab" aria-selected="false" aria-controls="tab-studies" data-target="tab-studies">Studies</button>
+        <!-- TECH STACK & SKILLS SECTION -->
+        <section id="skills" class="section skills-section">
+            <div class="shell">
+                <div class="section-header reveal-up">
+                    <span class="section-index mono">02 / STACK</span>
+                    <span class="section-rule" aria-hidden="true"></span>
+                </div>
+
+                <div class="skills-head reveal-up">
+                    <h2 class="section-heading">Technologies<br>&amp; Tools</h2>
+                    <p class="section-subcopy">
+                        The languages, frameworks, databases, and tools I work with across web, mobile, and hardware-connected projects.
+                    </p>
+                </div>
+
+                <!-- Interactive Filter Tabs -->
+                <div class="filter-bar reveal-up" role="tablist" aria-label="Filter technologies by category">
+                    <button class="filter-btn is-active" type="button" role="tab" aria-selected="true" data-filter="all">All <span class="filter-count">36</span></button>
+                    <button class="filter-btn" type="button" role="tab" aria-selected="false" data-filter="languages">Languages</button>
+                    <button class="filter-btn" type="button" role="tab" aria-selected="false" data-filter="frontend">Frontend &amp; Mobile</button>
+                    <button class="filter-btn" type="button" role="tab" aria-selected="false" data-filter="backend">Backend &amp; Data</button>
+                    <button class="filter-btn" type="button" role="tab" aria-selected="false" data-filter="cloud">Cloud &amp; DevTools</button>
+                    <button class="filter-btn" type="button" role="tab" aria-selected="false" data-filter="design">Design &amp; Workflow</button>
+                </div>
+
+                <div class="skills-matrix reveal-up" id="skills-matrix">
+                    <!-- Populated cleanly via JS or static fallback? Better static HTML for SEO + instant paint, enhanced by JS filter! -->
+                    <!-- Languages -->
+                    <div class="skill-item" data-category="languages" style="--brand: #F7DF1E">
+                        <img src="https://cdn.simpleicons.org/javascript/F7DF1E" alt="" loading="lazy" aria-hidden="true">
+                        <div class="skill-meta"><span class="skill-name">JavaScript</span><span class="skill-cat mono">Language</span></div>
+                    </div>
+                    <div class="skill-item" data-category="languages" style="--brand: #3178C6">
+                        <img src="https://cdn.simpleicons.org/typescript/3178C6" alt="" loading="lazy" aria-hidden="true">
+                        <div class="skill-meta"><span class="skill-name">TypeScript</span><span class="skill-cat mono">Language</span></div>
+                    </div>
+                    <div class="skill-item" data-category="languages" style="--brand: #3776AB">
+                        <img src="https://cdn.simpleicons.org/python/3776AB" alt="" loading="lazy" aria-hidden="true">
+                        <div class="skill-meta"><span class="skill-name">Python</span><span class="skill-cat mono">Language</span></div>
+                    </div>
+                    <div class="skill-item" data-category="languages" style="--brand: #ED8B00">
+                        <span class="skill-glyph" aria-hidden="true">Jv</span>
+                        <div class="skill-meta"><span class="skill-name">Java</span><span class="skill-cat mono">Language</span></div>
+                    </div>
+                    <div class="skill-item" data-category="languages" style="--brand: #E34F26">
+                        <img src="https://cdn.simpleicons.org/html5/E34F26" alt="" loading="lazy" aria-hidden="true">
+                        <div class="skill-meta"><span class="skill-name">HTML</span><span class="skill-cat mono">Language</span></div>
+                    </div>
+                    <div class="skill-item" data-category="languages" style="--brand: #663399">
+                        <img src="https://cdn.simpleicons.org/css/663399" alt="" loading="lazy" aria-hidden="true">
+                        <div class="skill-meta"><span class="skill-name">CSS</span><span class="skill-cat mono">Language</span></div>
+                    </div>
+
+                    <!-- Frontend & Mobile -->
+                    <div class="skill-item" data-category="frontend" style="--brand: #61DAFB">
+                        <img src="https://cdn.simpleicons.org/react/61DAFB" alt="" loading="lazy" aria-hidden="true">
+                        <div class="skill-meta"><span class="skill-name">React.js</span><span class="skill-cat mono">Frontend</span></div>
+                    </div>
+                    <div class="skill-item" data-category="frontend" style="--brand: #E5E7EB">
+                        <img src="https://cdn.simpleicons.org/nextdotjs/E5E7EB" alt="" loading="lazy" aria-hidden="true">
+                        <div class="skill-meta"><span class="skill-name">Next.js</span><span class="skill-cat mono">Framework</span></div>
+                    </div>
+                    <div class="skill-item" data-category="frontend" style="--brand: #61DAFB">
+                        <img src="https://cdn.simpleicons.org/react/61DAFB" alt="" loading="lazy" aria-hidden="true">
+                        <div class="skill-meta"><span class="skill-name">React Native</span><span class="skill-cat mono">Mobile</span></div>
+                    </div>
+                    <div class="skill-item" data-category="frontend" style="--brand: #02569B">
+                        <img src="https://cdn.simpleicons.org/flutter/02569B" alt="" loading="lazy" aria-hidden="true">
+                        <div class="skill-meta"><span class="skill-name">Flutter</span><span class="skill-cat mono">Mobile</span></div>
+                    </div>
+                    <div class="skill-item" data-category="frontend" style="--brand: #06B6D4">
+                        <img src="https://cdn.simpleicons.org/tailwindcss/06B6D4" alt="" loading="lazy" aria-hidden="true">
+                        <div class="skill-meta"><span class="skill-name">Tailwind CSS</span><span class="skill-cat mono">Styling</span></div>
+                    </div>
+                    <div class="skill-item" data-category="frontend" style="--brand: #94A3B8">
+                        <span class="skill-glyph" aria-hidden="true">Zu</span>
+                        <div class="skill-meta"><span class="skill-name">Zustand</span><span class="skill-cat mono">State</span></div>
+                    </div>
+
+                    <!-- Backend & Data -->
+                    <div class="skill-item" data-category="backend" style="--brand: #5FA04E">
+                        <img src="https://cdn.simpleicons.org/nodedotjs/5FA04E" alt="" loading="lazy" aria-hidden="true">
+                        <div class="skill-meta"><span class="skill-name">Node.js</span><span class="skill-cat mono">Runtime</span></div>
+                    </div>
+                    <div class="skill-item" data-category="backend" style="--brand: #E5E7EB">
+                        <img src="https://cdn.simpleicons.org/express/E5E7EB" alt="" loading="lazy" aria-hidden="true">
+                        <div class="skill-meta"><span class="skill-name">Express.js</span><span class="skill-cat mono">Backend</span></div>
+                    </div>
+                    <div class="skill-item" data-category="backend" style="--brand: #512BD4">
+                        <img src="https://cdn.simpleicons.org/dotnet/512BD4" alt="" loading="lazy" aria-hidden="true">
+                        <div class="skill-meta"><span class="skill-name">ASP.NET Core</span><span class="skill-cat mono">Backend</span></div>
+                    </div>
+                    <div class="skill-item" data-category="backend" style="--brand: #44B78B">
+                        <img src="https://cdn.simpleicons.org/django/44B78B" alt="" loading="lazy" aria-hidden="true">
+                        <div class="skill-meta"><span class="skill-name">Django</span><span class="skill-cat mono">Backend</span></div>
+                    </div>
+                    <div class="skill-item" data-category="backend" style="--brand: #E5E7EB">
+                        <img src="https://cdn.simpleicons.org/prisma/E5E7EB" alt="" loading="lazy" aria-hidden="true">
+                        <div class="skill-meta"><span class="skill-name">Prisma</span><span class="skill-cat mono">ORM</span></div>
+                    </div>
+                    <div class="skill-item" data-category="backend" style="--brand: #4169E1">
+                        <img src="https://cdn.simpleicons.org/postgresql/4169E1" alt="" loading="lazy" aria-hidden="true">
+                        <div class="skill-meta"><span class="skill-name">PostgreSQL</span><span class="skill-cat mono">Database</span></div>
+                    </div>
+                    <div class="skill-item" data-category="backend" style="--brand: #4479A1">
+                        <img src="https://cdn.simpleicons.org/mysql/4479A1" alt="" loading="lazy" aria-hidden="true">
+                        <div class="skill-meta"><span class="skill-name">MySQL</span><span class="skill-cat mono">Database</span></div>
+                    </div>
+                    <div class="skill-item" data-category="backend" style="--brand: #47A248">
+                        <img src="https://cdn.simpleicons.org/mongodb/47A248" alt="" loading="lazy" aria-hidden="true">
+                        <div class="skill-meta"><span class="skill-name">MongoDB</span><span class="skill-cat mono">Database</span></div>
+                    </div>
+                    <div class="skill-item" data-category="backend" style="--brand: #FFCA28">
+                        <img src="https://cdn.simpleicons.org/firebase/FFCA28" alt="" loading="lazy" aria-hidden="true">
+                        <div class="skill-meta"><span class="skill-name">Firebase</span><span class="skill-cat mono">BaaS</span></div>
+                    </div>
+                    <div class="skill-item" data-category="backend" style="--brand: #3FCF8E">
+                        <img src="https://cdn.simpleicons.org/supabase/3FCF8E" alt="" loading="lazy" aria-hidden="true">
+                        <div class="skill-meta"><span class="skill-name">Supabase</span><span class="skill-cat mono">BaaS</span></div>
+                    </div>
+
+                    <!-- Cloud & DevTools -->
+                    <div class="skill-item" data-category="cloud" style="--brand: #FF9900">
+                        <span class="skill-glyph" aria-hidden="true">AWS</span>
+                        <div class="skill-meta"><span class="skill-name">AWS</span><span class="skill-cat mono">Cloud</span></div>
+                    </div>
+                    <div class="skill-item" data-category="cloud" style="--brand: #2496ED">
+                        <img src="https://cdn.simpleicons.org/docker/2496ED" alt="" loading="lazy" aria-hidden="true">
+                        <div class="skill-meta"><span class="skill-name">Docker</span><span class="skill-cat mono">DevOps</span></div>
+                    </div>
+                    <div class="skill-item" data-category="cloud" style="--brand: #F05032">
+                        <img src="https://cdn.simpleicons.org/git/F05032" alt="" loading="lazy" aria-hidden="true">
+                        <div class="skill-meta"><span class="skill-name">Git</span><span class="skill-cat mono">Version Ctrl</span></div>
+                    </div>
+                    <div class="skill-item" data-category="cloud" style="--brand: #E5E7EB">
+                        <img src="https://cdn.simpleicons.org/github/E5E7EB" alt="" loading="lazy" aria-hidden="true">
+                        <div class="skill-meta"><span class="skill-name">GitHub</span><span class="skill-cat mono">Platform</span></div>
+                    </div>
+                    <div class="skill-item" data-category="cloud" style="--brand: #E5E7EB">
+                        <img src="https://cdn.simpleicons.org/vercel/E5E7EB" alt="" loading="lazy" aria-hidden="true">
+                        <div class="skill-meta"><span class="skill-name">Vercel</span><span class="skill-cat mono">Deploy</span></div>
+                    </div>
+                    <div class="skill-item" data-category="cloud" style="--brand: #00C7B7">
+                        <img src="https://cdn.simpleicons.org/netlify/00C7B7" alt="" loading="lazy" aria-hidden="true">
+                        <div class="skill-meta"><span class="skill-name">Netlify</span><span class="skill-cat mono">Deploy</span></div>
+                    </div>
+                    <div class="skill-item" data-category="cloud" style="--brand: #E5E7EB">
+                        <img src="https://cdn.simpleicons.org/railway/E5E7EB" alt="" loading="lazy" aria-hidden="true">
+                        <div class="skill-meta"><span class="skill-name">Railway</span><span class="skill-cat mono">Deploy</span></div>
+                    </div>
+                    <div class="skill-item" data-category="cloud" style="--brand: #FF6C37">
+                        <img src="https://cdn.simpleicons.org/postman/FF6C37" alt="" loading="lazy" aria-hidden="true">
+                        <div class="skill-meta"><span class="skill-name">Postman</span><span class="skill-cat mono">API Testing</span></div>
+                    </div>
+                    <div class="skill-item" data-category="cloud" style="--brand: #C21325">
+                        <img src="https://cdn.simpleicons.org/jest/C21325" alt="" loading="lazy" aria-hidden="true">
+                        <div class="skill-meta"><span class="skill-name">Jest</span><span class="skill-cat mono">Testing</span></div>
+                    </div>
+                    <div class="skill-item" data-category="cloud" style="--brand: #FCC624">
+                        <img src="https://cdn.simpleicons.org/linux/FCC624" alt="" loading="lazy" aria-hidden="true">
+                        <div class="skill-meta"><span class="skill-name">Linux</span><span class="skill-cat mono">System</span></div>
+                    </div>
+
+                    <!-- Design & Workflow -->
+                    <div class="skill-item" data-category="design" style="--brand: #F24E1E">
+                        <img src="https://cdn.simpleicons.org/figma/F24E1E" alt="" loading="lazy" aria-hidden="true">
+                        <div class="skill-meta"><span class="skill-name">Figma</span><span class="skill-cat mono">Design</span></div>
+                    </div>
+                    <div class="skill-item" data-category="design" style="--brand: #9CA3AF">
+                        <span class="skill-glyph" aria-hidden="true">Bq</span>
+                        <div class="skill-meta"><span class="skill-name">Balsamiq</span><span class="skill-cat mono">Wireframing</span></div>
+                    </div>
+                    <div class="skill-item" data-category="design" style="--brand: #3B82F6">
+                        <span class="skill-glyph" aria-hidden="true">VS</span>
+                        <div class="skill-meta"><span class="skill-name">VS Code</span><span class="skill-cat mono">Editor</span></div>
+                    </div>
+                    <div class="skill-item" data-category="design" style="--brand: #7C68E8">
+                        <img src="https://cdn.simpleicons.org/eclipseide/7C68E8" alt="" loading="lazy" aria-hidden="true">
+                        <div class="skill-meta"><span class="skill-name">Eclipse</span><span class="skill-cat mono">IDE</span></div>
+                    </div>
+                </div>
             </div>
-            <div class="tab-panels">
-                <div id="tab-work" class="tab-panel active" role="tabpanel" tabindex="0">
-                    <div class="experience-card">
-                        <div class="experience-entry">
-                            <h4>CS Nepal <span class="experience-role">(Flutter Intern)</span></h4>
-                            <ul class="experience-list">
-                                <li>Conducted code reviews ensuring quality and consistency in Flutter codebases.</li>
-                                <li>Integrated user feedback for improved app performance and user satisfaction.</li>
-                                <li>Utilized Git for collaborative development and version control.</li>
-                                <li>Diagnosed and fixed issues to maintain high app performance.</li>
+        </section>
+
+        <!-- FEATURED PROJECTS SECTION (Case Study Showcase) -->
+        <section id="projects" class="section projects-section">
+            <div class="shell">
+                <div class="section-header reveal-up">
+                    <span class="section-index mono">03 / SELECTED WORK</span>
+                    <span class="section-rule" aria-hidden="true"></span>
+                </div>
+
+                <div class="projects-head reveal-up">
+                    <h2 class="section-heading">Featured<br>Projects</h2>
+                    <span class="projects-count mono">( 06 )</span>
+                </div>
+
+                <div class="case-studies">
+                    <!-- 01: Bookery -->
+                    <article class="case-study reveal-up" data-project="bookery">
+                        <div class="case-media" data-cursor="OPEN" role="button" tabindex="0" aria-label="Open Bookery project details">
+                            <img src="assets/project-bookery.jpg" alt="Bookery online bookstore and library management platform showcase" loading="lazy">
+                            <span class="media-badge mono">01 / 06</span>
+                            <div class="media-scrim" aria-hidden="true"></div>
+                        </div>
+                        <div class="case-content">
+                            <p class="case-category mono">Full-Stack Web Platform</p>
+                            <h3 class="case-title">Bookery</h3>
+                            <p class="case-desc">
+                                Created an online platform for book purchases and library management, featuring user reviews, secure payments, and real-time inventory tracking.
+                            </p>
+                            <ul class="case-tags" aria-label="Technologies used">
+                                <li>ASP.NET Core</li>
+                                <li>React.js</li>
+                                <li>PostgreSQL</li>
                             </ul>
+                            <div class="case-actions">
+                                <button type="button" class="link-action open-modal-btn" data-project="bookery">
+                                    <span>View Case Study</span>
+                                    <span aria-hidden="true">↗</span>
+                                </button>
+                                <a href="https://github.com/PreyanshuShah" target="_blank" rel="noopener noreferrer" class="link-action subtle">
+                                    <span>GitHub</span>
+                                    <span aria-hidden="true">↗</span>
+                                </a>
+                            </div>
                         </div>
-                        <div class="experience-entry">
-                            <h4>Professional Experience</h4>
-                            <p class="experience-meta">Sales Associate – Clothing Store (2020–2022)</p>
-                            <ul class="experience-list">
-                                <li>Assisted customers in product selection and purchases.</li>
-                                <li>Built positive customer relationships to encourage repeat sales.</li>
-                                <li>Handled billing, stock arrangement, and daily sales support.</li>
-                                <li>Improved communication and persuasion skills through direct selling.</li>
+                    </article>
+
+                    <!-- 02: Kurash Championship Scoreboard App -->
+                    <article class="case-study is-reversed reveal-up" data-project="kurash">
+                        <div class="case-media" data-cursor="OPEN" role="button" tabindex="0" aria-label="Open Kurash Championship Scoreboard App details">
+                            <img src="assets/project-kurash.jpg" alt="Kurash Championship Scoreboard App live broadcast showcase" loading="lazy">
+                            <span class="media-badge mono">02 / 06</span>
+                            <div class="media-scrim" aria-hidden="true"></div>
+                        </div>
+                        <div class="case-content">
+                            <p class="case-category mono">Real-Time Mobile &amp; Broadcast</p>
+                            <h3 class="case-title">Kurash Championship Scoreboard App</h3>
+                            <p class="case-desc">
+                                Developed a real-time score analysis and broadcasting system for the Kurash Championship, integrating live data management with Supabase.
+                            </p>
+                            <ul class="case-tags" aria-label="Technologies used">
+                                <li>Flutter</li>
+                                <li>Supabase</li>
                             </ul>
+                            <div class="case-actions">
+                                <button type="button" class="link-action open-modal-btn" data-project="kurash">
+                                    <span>View Case Study</span>
+                                    <span aria-hidden="true">↗</span>
+                                </button>
+                                <a href="https://github.com/PreyanshuShah" target="_blank" rel="noopener noreferrer" class="link-action subtle">
+                                    <span>GitHub</span>
+                                    <span aria-hidden="true">↗</span>
+                                </a>
+                            </div>
                         </div>
+                    </article>
+
+                    <!-- 03: Yatra App -->
+                    <article class="case-study reveal-up" data-project="yatra">
+                        <div class="case-media" data-cursor="OPEN" role="button" tabindex="0" aria-label="Open Yatra App details">
+                            <img src="assets/project-yatra.jpg" alt="Yatra App vehicle rental and guide booking mobile application showcase" loading="lazy">
+                            <span class="media-badge mono">03 / 06</span>
+                            <div class="media-scrim" aria-hidden="true"></div>
+                        </div>
+                        <div class="case-content">
+                            <p class="case-category mono">Mobile Application</p>
+                            <h3 class="case-title">Yatra App</h3>
+                            <p class="case-desc">
+                                Designed a vehicle rental app offering features like destination search, local guide hiring, listing own vehicles, and specific searches.
+                            </p>
+                            <ul class="case-tags" aria-label="Technologies used">
+                                <li>Flutter</li>
+                                <li>Django</li>
+                                <li>MySQL</li>
+                            </ul>
+                            <div class="case-actions">
+                                <button type="button" class="link-action open-modal-btn" data-project="yatra">
+                                    <span>View Case Study</span>
+                                    <span aria-hidden="true">↗</span>
+                                </button>
+                                <a href="https://github.com/PreyanshuShah" target="_blank" rel="noopener noreferrer" class="link-action subtle">
+                                    <span>GitHub</span>
+                                    <span aria-hidden="true">↗</span>
+                                </a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- 04: Cloth Manager -->
+                    <article class="case-study is-reversed reveal-up" data-project="cloth-manager">
+                        <div class="case-media" data-cursor="OPEN" role="button" tabindex="0" aria-label="Open Cloth Manager details">
+                            <img src="assets/project-cloth-manager.jpg" alt="Cloth Manager clothing inventory and sales mobile app showcase" loading="lazy">
+                            <span class="media-badge mono">04 / 06</span>
+                            <div class="media-scrim" aria-hidden="true"></div>
+                        </div>
+                        <div class="case-content">
+                            <p class="case-category mono">Mobile Inventory System</p>
+                            <h3 class="case-title">Cloth Manager</h3>
+                            <p class="case-desc">
+                                Built a mobile app to manage clothing stock, including features like inventory tracking and sales management.
+                            </p>
+                            <ul class="case-tags" aria-label="Technologies used">
+                                <li>Flutter</li>
+                                <li>Django</li>
+                                <li>MySQL</li>
+                            </ul>
+                            <div class="case-actions">
+                                <button type="button" class="link-action open-modal-btn" data-project="cloth-manager">
+                                    <span>View Case Study</span>
+                                    <span aria-hidden="true">↗</span>
+                                </button>
+                                <a href="https://github.com/PreyanshuShah" target="_blank" rel="noopener noreferrer" class="link-action subtle">
+                                    <span>GitHub</span>
+                                    <span aria-hidden="true">↗</span>
+                                </a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- 05: E-commerce for Monitor -->
+                    <article class="case-study reveal-up" data-project="monitor-ecom">
+                        <div class="case-media" data-cursor="OPEN" role="button" tabindex="0" aria-label="Open E-commerce for Monitor details">
+                            <img src="assets/project-monitor-ecom.jpg" alt="E-commerce for Monitor shopping platform showcase" loading="lazy">
+                            <span class="media-badge mono">05 / 06</span>
+                            <div class="media-scrim" aria-hidden="true"></div>
+                        </div>
+                        <div class="case-content">
+                            <p class="case-category mono">Web E-Commerce</p>
+                            <h3 class="case-title">E-commerce for Monitor</h3>
+                            <p class="case-desc">
+                                Implemented an online shopping platform to manage monitor inventory, including user authentication and order processing.
+                            </p>
+                            <ul class="case-tags" aria-label="Technologies used">
+                                <li>Java</li>
+                                <li>JSTL</li>
+                                <li>JSP</li>
+                                <li>MySQL</li>
+                            </ul>
+                            <div class="case-actions">
+                                <button type="button" class="link-action open-modal-btn" data-project="monitor-ecom">
+                                    <span>View Case Study</span>
+                                    <span aria-hidden="true">↗</span>
+                                </button>
+                                <a href="https://github.com/PreyanshuShah" target="_blank" rel="noopener noreferrer" class="link-action subtle">
+                                    <span>GitHub</span>
+                                    <span aria-hidden="true">↗</span>
+                                </a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- 06: Smart Street Light -->
+                    <article class="case-study is-reversed reveal-up" data-project="smart-street-light">
+                        <div class="case-media" data-cursor="OPEN" role="button" tabindex="0" aria-label="Open Smart Street Light details">
+                            <img src="assets/project-smart-street-light.jpg" alt="Smart Street Light automated IoT lighting system showcase" loading="lazy">
+                            <span class="media-badge mono">06 / 06</span>
+                            <div class="media-scrim" aria-hidden="true"></div>
+                        </div>
+                        <div class="case-content">
+                            <p class="case-category mono">Hardware &amp; IoT System</p>
+                            <h3 class="case-title">Smart Street Light</h3>
+                            <p class="case-desc">
+                                Developed a system that automatically controls street lights based on ambient light and object detection, improving energy efficiency.
+                            </p>
+                            <ul class="case-tags" aria-label="Technologies used">
+                                <li>IR/LIDAR Sensors</li>
+                                <li>LDR</li>
+                                <li>Arduino</li>
+                            </ul>
+                            <div class="case-actions">
+                                <button type="button" class="link-action open-modal-btn" data-project="smart-street-light">
+                                    <span>View Case Study</span>
+                                    <span aria-hidden="true">↗</span>
+                                </button>
+                                <a href="https://github.com/PreyanshuShah" target="_blank" rel="noopener noreferrer" class="link-action subtle">
+                                    <span>GitHub</span>
+                                    <span aria-hidden="true">↗</span>
+                                </a>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- EXPERIENCE, EDUCATION & CERTIFICATIONS -->
+        <section id="experience" class="section experience-section">
+            <div class="shell">
+                <div class="section-header reveal-up">
+                    <span class="section-index mono">04 / BACKGROUND</span>
+                    <span class="section-rule" aria-hidden="true"></span>
+                </div>
+
+                <div class="experience-top reveal-up">
+                    <h2 class="section-heading">Experience<br>&amp; Credentials</h2>
+
+                    <div class="segmented-tabs" role="tablist" aria-label="Background tabs">
+                        <span class="tab-slider" aria-hidden="true"></span>
+                        <button class="seg-tab is-active" type="button" role="tab" aria-selected="true" aria-controls="panel-work" data-target="panel-work">Work</button>
+                        <button class="seg-tab" type="button" role="tab" aria-selected="false" aria-controls="panel-studies" data-target="panel-studies">Education</button>
+                        <button class="seg-tab" type="button" role="tab" aria-selected="false" aria-controls="panel-certs" data-target="panel-certs">Certifications</button>
                     </div>
                 </div>
-                <div id="tab-studies" class="tab-panel" role="tabpanel" tabindex="0" hidden>
-                    <div class="experience-card">
-                        <div class="experience-entry">
-                            <h4>Ithari International College</h4>
-                            <p class="experience-meta">Bachelor of BSc (Hons) Computing (May 2022 – July 2025)</p>
+
+                <div class="timeline-panels reveal-up">
+                    <!-- WORK PANEL -->
+                    <div id="panel-work" class="timeline-panel is-active" role="tabpanel" tabindex="0">
+                        <div class="timeline-row">
+                            <div class="timeline-date mono">06/2024 — 09/2024</div>
+                            <div class="timeline-body">
+                                <div class="timeline-title-row">
+                                    <h3>CS Nepal</h3>
+                                    <span class="timeline-badge">Flutter Intern</span>
+                                </div>
+                                <p class="timeline-location mono">Yanglung Chowk, Dharan-10</p>
+                                <ul class="timeline-points">
+                                    <li>Conducted code reviews ensuring quality and consistency in Flutter codebases.</li>
+                                    <li>Integrated user feedback for improved app performance and user satisfaction.</li>
+                                    <li>Utilized Git for collaborative development and version control.</li>
+                                    <li>Diagnosed and fixed issues to maintain high app performance.</li>
+                                </ul>
+                            </div>
                         </div>
-                        <div class="experience-entry">
-                            <h4>Summit Secondary School</h4>
-                            <p class="experience-meta">SLC / +2 (2021)</p>
+
+                        <div class="timeline-row">
+                            <div class="timeline-date mono">2020 — 2022</div>
+                            <div class="timeline-body">
+                                <div class="timeline-title-row">
+                                    <h3>Clothing Store</h3>
+                                    <span class="timeline-badge">Sales Associate</span>
+                                </div>
+                                <p class="timeline-location mono">Retail &amp; Customer Operations</p>
+                                <ul class="timeline-points">
+                                    <li>Assisted customers in product selection and purchases.</li>
+                                    <li>Built positive customer relationships to encourage repeat sales.</li>
+                                    <li>Handled billing, stock arrangement, and daily sales support.</li>
+                                    <li>Improved communication and persuasion skills through direct selling.</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- EDUCATION PANEL -->
+                    <div id="panel-studies" class="timeline-panel" role="tabpanel" tabindex="0" hidden>
+                        <div class="timeline-row">
+                            <div class="timeline-date mono">May 2022 — July 2025</div>
+                            <div class="timeline-body">
+                                <div class="timeline-title-row">
+                                    <h3>Itahari International College</h3>
+                                    <span class="timeline-badge">BSc (Hons) Computing</span>
+                                </div>
+                                <p class="timeline-location mono">Sundar Haraicha, Dulhari · London Metropolitan University</p>
+                            </div>
+                        </div>
+
+                        <div class="timeline-row">
+                            <div class="timeline-date mono">2021</div>
+                            <div class="timeline-body">
+                                <div class="timeline-title-row">
+                                    <h3>Summit Secondary School</h3>
+                                    <span class="timeline-badge">SLC / +2</span>
+                                </div>
+                                <p class="timeline-location mono">Dharan-9, Sunsari</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- CERTIFICATIONS PANEL -->
+                    <div id="panel-certs" class="timeline-panel" role="tabpanel" tabindex="0" hidden>
+                        <div class="certs-list">
+                            <div class="cert-row">
+                                <span class="cert-issuer mono">AWS Academy</span>
+                                <h3 class="cert-name">AWS Academy Graduate — Cloud Foundations</h3>
+                                <span class="cert-mark" aria-hidden="true">↗</span>
+                            </div>
+                            <div class="cert-row">
+                                <span class="cert-issuer mono">AWS Academy</span>
+                                <h3 class="cert-name">AWS Academy Graduate — Machine Learning Foundations</h3>
+                                <span class="cert-mark" aria-hidden="true">↗</span>
+                            </div>
+                            <div class="cert-row">
+                                <span class="cert-issuer mono">LinkedIn Learning</span>
+                                <h3 class="cert-name">Python Essential Training</h3>
+                                <span class="cert-mark" aria-hidden="true">↗</span>
+                            </div>
+                            <div class="cert-row">
+                                <span class="cert-issuer mono">LinkedIn Learning</span>
+                                <h3 class="cert-name">Getting Started with Network Administration</h3>
+                                <span class="cert-mark" aria-hidden="true">↗</span>
+                            </div>
                         </div>
                     </div>
                 </div>
             </div>
         </section>
+    </main>
 
-        <footer id="contact">
-            <div class="contact-card">
-            
-                <div class="contact-copy">
-                    <h2 class="section-title">Let’s Build Something</h2>
-                    <p class="contact-lead">Open to internships, freelance projects, and collaboration. Reach out and let’s talk.</p>
+    <!-- CONTACT & FOOTER -->
+    <footer id="contact" class="contact-section">
+        <div class="shell">
+            <div class="section-header reveal-up">
+                <span class="section-index mono">05 / CONTACT</span>
+                <span class="section-rule" aria-hidden="true"></span>
+            </div>
+
+            <div class="contact-hero reveal-up">
+                <h2 class="contact-display">
+                    LET’S BUILD<br>
+                    SOMETHING<br>
+                    <span class="text-gradient">MEMORABLE.</span>
+                </h2>
+                <p class="contact-sub">
+                    Open to internships, freelance projects, and collaboration. Reach out and let’s talk.
+                </p>
+
+                <div class="contact-email-row">
+                    <a href="mailto:preyanshushah@gmail.com" class="email-giant magnetic" data-cursor="MAIL">preyanshushah@gmail.com</a>
+                    <button type="button" class="copy-btn magnetic" id="copy-email-btn" data-email="preyanshushah@gmail.com" aria-label="Copy email address">
+                        <span class="copy-text">Copy Email</span>
+                    </button>
                 </div>
-                <div class="contact-actions">
-                    <a class="contact-btn primary" href="mailto:preyanshushah@gmail.com">Email Me</a>
-                    <a class="contact-btn" href="cv preyanshu shah.pdf" target="_blank" rel="noopener" download>Download CV</a>
-                </div>
-                <div class="social-links">
-                    <a class="social-icon github" href="https://github.com/PreyanshuShah" target="_blank" aria-label="GitHub">
-                        <span>GH</span>
-                    </a>
-                    <a class="social-icon linkedin" href="https://www.linkedin.com/in/preyanshu-shah-b58408266/" target="_blank" aria-label="LinkedIn">
-                        <span>in</span>
-                    </a>
-                    <a class="social-icon email" href="mailto:preyanshushah@gmail.com" aria-label="Email">
-                        <span>@</span>
-                    </a>
-                    <a class="social-icon instagram" href="https://instagram.com/preyanshu_shah" target="_blank" aria-label="Instagram">
-                        <span>Ig</span>
-                    </a>
+
+                <div class="contact-ctas">
+                    <a href="mailto:preyanshushah@gmail.com" class="btn btn-primary magnetic">Send Email ↗</a>
+                    <a href="cv preyanshu shah.pdf" target="_blank" rel="noopener noreferrer" download class="btn btn-outline magnetic">Download CV</a>
                 </div>
             </div>
-            <p>&copy; 2026 Preyanshu Shah. Built with creativity and code.</p>
-        </footer>
-     
+
+            <div class="footer-bottom">
+                <div class="footer-socials" aria-label="Social profiles">
+                    <a href="https://github.com/PreyanshuShah" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+                    <a href="https://www.linkedin.com/in/preyanshu-shah-b58408266/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+                    <a href="https://instagram.com/preyanshu_shah" target="_blank" rel="noopener noreferrer">Instagram ↗</a>
+                    <a href="mailto:preyanshushah@gmail.com">Email ↗</a>
+                </div>
+
+                <div class="footer-meta">
+                    <span class="mono">© 2026 PREYANSHU SHAH</span>
+                    <span class="mono footer-loc">DHARAN, SUNSARI, NEPAL</span>
+                    <a href="#hero" class="back-to-top mono">BACK TO TOP ↑</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Case Study Detail Drawer / Modal -->
+    <div class="project-modal" id="project-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" aria-hidden="true">
+        <div class="modal-backdrop" data-close-modal></div>
+        <div class="modal-sheet">
+            <button type="button" class="modal-close" data-close-modal aria-label="Close case study">
+                <span aria-hidden="true">✕</span>
+            </button>
+            <div class="modal-media">
+                <img id="modal-image" src="" alt="">
+            </div>
+            <div class="modal-body">
+                <p class="modal-index mono" id="modal-index"></p>
+                <p class="modal-category mono" id="modal-category"></p>
+                <h3 class="modal-title" id="modal-title"></h3>
+                <p class="modal-desc" id="modal-desc"></p>
+
+                <div class="modal-meta-block">
+                    <h4 class="mono">KEY HIGHLIGHTS</h4>
+                    <ul class="modal-highlights" id="modal-highlights"></ul>
+                </div>
+
+                <div class="modal-meta-block">
+                    <h4 class="mono">TECHNOLOGIES</h4>
+                    <ul class="case-tags" id="modal-tags"></ul>
+                </div>
+
+                <div class="modal-actions">
+                    <a href="https://github.com/PreyanshuShah" target="_blank" rel="noopener noreferrer" class="btn btn-primary magnetic">View GitHub Profile ↗</a>
+                    <button type="button" class="btn btn-ghost" data-close-modal>Close</button>
+                </div>
+            </div>
+        </div>
     </div>
 
     <script src="script.js"></script>
