@@ -30,21 +30,30 @@ export const initScrollEffects = () => {
         }
 
         if (!reduced) {
-            if (y < vh * 1.2) {
+            const isMobile = window.innerWidth <= 840;
+
+            // Keep hero parallax for desktop/tablet to prevent mobile URL-bar jitter
+            if (!isMobile && y < vh * 1.2) {
                 heroParallaxEls.forEach((el) => {
                     const factor = Number.parseFloat(el.dataset.parallax || '0');
                     el.style.transform = `translate3d(0, ${y * factor}px, 0)`;
                 });
+            } else if (isMobile) {
+                heroParallaxEls.forEach((el) => {
+                    el.style.transform = '';
+                });
             }
 
-            projectParallaxImgs.forEach((img) => {
-                const rect = img.parentElement.getBoundingClientRect();
-                if (rect.bottom > -60 && rect.top < vh + 60) {
-                    const progress = (rect.top + rect.height / 2 - vh / 2) / vh;
-                    const offsetPct = -6 + progress * 5.5;
-                    img.style.setProperty('--py', `${offsetPct.toFixed(2)}%`);
-                }
-            });
+            if (!isMobile) {
+                projectParallaxImgs.forEach((img) => {
+                    const rect = img.parentElement.getBoundingClientRect();
+                    if (rect.bottom > -60 && rect.top < vh + 60) {
+                        const progress = (rect.top + rect.height / 2 - vh / 2) / vh;
+                        const offsetPct = -6 + progress * 5.5;
+                        img.style.setProperty('--py', `${offsetPct.toFixed(2)}%`);
+                    }
+                });
+            }
 
             if (timelineEl && timelineSpineFill) {
                 const rect = timelineEl.getBoundingClientRect();

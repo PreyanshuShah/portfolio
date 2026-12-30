@@ -84,6 +84,13 @@
 }
 
 
+@media (hover: none), (pointer: coarse) {
+    .cursor-dot,
+    .cursor-ring {
+        display: none !important;
+    }
+}
+
 /* ---------- 16. Case Study Detail Drawer / Modal ---------- */
 .project-modal {
     position: fixed;
@@ -203,8 +210,8 @@
 /* ---------- 20. Floating Background Audio Pill ---------- */
 .sound-pill {
     position: fixed;
-    right: clamp(1rem, 2.5vw, 1.8rem);
-    bottom: clamp(1rem, 2.5vw, 1.8rem);
+    right: max(clamp(1rem, 2.5vw, 1.8rem), env(safe-area-inset-right));
+    bottom: max(clamp(1rem, 2.5vw, 1.8rem), env(safe-area-inset-bottom));
     z-index: 820;
     display: inline-flex;
     align-items: center;
@@ -235,6 +242,13 @@ body.theme-light .sound-pill {
     color: var(--ink);
     border-color: color-mix(in srgb, var(--accent) 60%, var(--border-strong));
     box-shadow: 0 12px 32px rgba(91, 140, 255, 0.22);
+}
+
+body.menu-open .sound-pill,
+body.modal-open .sound-pill {
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(10px);
 }
 
 .sound-pill.needs-gesture {

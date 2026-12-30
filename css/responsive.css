@@ -1,30 +1,48 @@
 /* ---------- 19. Responsive Breakpoints ---------- */
+/* Shared grid safety so no flex/grid child forces horizontal overflow */
+.hero-stage > *,
+.about-grid > *,
+.beyond-head > *,
+.case-study > *,
+.tl-entry > *,
+.identity-ledger .ledger-row > * {
+    min-width: 0;
+}
+
 @media (max-width: 1120px) {
     .brand-name { display: none; }
 
     .hero-stage {
         grid-template-columns: minmax(0, 1.2fr) minmax(240px, 0.72fr);
     }
+
+    .nav-link {
+        padding: 0.4rem 0.72rem;
+        font-size: 0.81rem;
+    }
 }
 
+/* Tablet Landscape & Below (<= 960px) */
 @media (max-width: 960px) {
     .hero-stage {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
+        gap: 2.25rem;
     }
 
     .hero-portrait-wrap {
-        justify-self: start;
-        max-width: 340px;
+        justify-self: center;
+        max-width: 390px;
     }
 
     .about-grid,
     .beyond-head {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
     }
 
     .case-study,
     .case-study.is-reversed {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
+        gap: 1.75rem;
     }
 
     .case-study.is-reversed .case-media,
@@ -32,29 +50,100 @@
         order: initial;
     }
 
+    .case-desc,
+    .case-contrib p {
+        max-width: 62ch;
+    }
+
+    .beyond-gallery {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
     .frame-wide,
     .frame-tall,
     .frame-mid,
     .frame-offset {
-        grid-column: span 6;
+        grid-column: span 1;
         margin-top: 0;
     }
 
+    .frame-wide .gallery-media { aspect-ratio: 5 / 4; }
+    .frame-tall.has-photo .gallery-media { aspect-ratio: 5 / 4; }
+    .frame-mid.has-photo .gallery-media { aspect-ratio: 4 / 5; }
+    .frame-offset .gallery-media { aspect-ratio: 16 / 10; }
+
     .tl-entry {
-        grid-template-columns: 1fr;
-        gap: 0.45rem;
+        grid-template-columns: minmax(0, 1fr);
+        gap: 0.4rem;
+    }
+
+    .tl-date {
+        padding-top: 0.25rem;
     }
 }
 
+/* Mobile Drawer Breakpoint (<= 840px) */
 @media (max-width: 840px) {
     .primary-nav,
     .header-cta { display: none; }
 
-    .menu-toggle { display: inline-flex; }
+    .menu-toggle {
+        display: inline-flex;
+        width: 42px;
+        height: 42px;
+    }
 
-    .hero-title { font-size: clamp(1.95rem, 9.2vw, 4.3rem); }
+    .theme-toggle {
+        width: 42px;
+        height: 42px;
+    }
 
-    .about-pillars { grid-template-columns: 1fr; }
+    /* Staggered mobile drawer polish */
+    .mobile-menu {
+        overflow-y: auto;
+        overscroll-behavior: contain;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .mobile-menu-inner {
+        min-height: 100%;
+        padding:
+            calc(var(--header-h) + env(safe-area-inset-top) + 1.5rem)
+            var(--shell-pad)
+            calc(env(safe-area-inset-bottom) + 2rem);
+        gap: 2.5rem;
+    }
+
+    .mobile-nav-link {
+        padding-block: 0.78rem;
+        font-size: clamp(1.4rem, 6.2vw, 2.2rem);
+        opacity: 0;
+        transform: translateY(16px);
+        transition:
+            opacity 0.45s var(--ease-out-expo),
+            transform 0.45s var(--ease-out-expo),
+            color 0.25s ease,
+            padding-left 0.35s var(--ease-out-expo);
+    }
+
+    .mobile-menu.is-open .mobile-nav-link {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+    .mobile-menu.is-open .mobile-nav-list li:nth-child(1) .mobile-nav-link { transition-delay: 0.05s; }
+    .mobile-menu.is-open .mobile-nav-list li:nth-child(2) .mobile-nav-link { transition-delay: 0.09s; }
+    .mobile-menu.is-open .mobile-nav-list li:nth-child(3) .mobile-nav-link { transition-delay: 0.13s; }
+    .mobile-menu.is-open .mobile-nav-list li:nth-child(4) .mobile-nav-link { transition-delay: 0.17s; }
+    .mobile-menu.is-open .mobile-nav-list li:nth-child(5) .mobile-nav-link { transition-delay: 0.21s; }
+    .mobile-menu.is-open .mobile-nav-list li:nth-child(6) .mobile-nav-link { transition-delay: 0.25s; }
+
+    .hero-title { font-size: clamp(2.05rem, 10vw, 4.3rem); }
+
+    .about-pillars {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 1.35rem;
+    }
 
     .core-stack-grid,
     .skills-matrix {
@@ -62,59 +151,628 @@
     }
 
     .cert-row {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
         gap: 0.2rem;
     }
 
     .ledger-row {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
         gap: 0.2rem;
+        padding-block: 0.88rem;
     }
 
     .tl-kind { margin-left: 0; }
+
+    /* Case study drawer: full-screen friendly on phones/tablets */
+    .modal-sheet {
+        border-left: none;
+    }
+
+    .modal-body {
+        padding-bottom: calc(2.5rem + env(safe-area-inset-bottom));
+    }
+
+    .modal-actions .btn {
+        flex: 1;
+        min-width: 140px;
+    }
 }
 
+/* Phones (<= 600px) — Independently Art-Directed Mobile Experience */
 @media (max-width: 600px) {
-    .frame-wide,
-    .frame-tall,
-    .frame-mid,
-    .frame-offset {
-        grid-column: 1 / -1;
+    :root {
+        --header-h: 64px;
+        --shell-pad: 1.15rem;
     }
 
-    .frame-tall .gallery-media,
-    .frame-mid .gallery-media,
-    .frame-wide .gallery-media,
-    .frame-offset .gallery-media {
-        aspect-ratio: 4 / 3;
+    .site-header {
+        padding-top: env(safe-area-inset-top);
     }
 
-    .segmented-tabs {
-        width: 100%;
-        justify-content: space-between;
-        overflow-x: auto;
+    .section {
+        padding-block: 3.85rem;
     }
 
-    .seg-tab {
-        flex: 1;
-        padding: 0.5rem 0.65rem;
+    .section-header {
+        gap: 0.9rem;
+        margin-bottom: 1.9rem;
+    }
+
+    .section-heading {
+        font-size: clamp(1.7rem, 8.2vw, 2.75rem);
+        line-height: 1.05;
+        letter-spacing: -0.035em;
+    }
+
+    .editorial-heading {
+        font-size: clamp(1.42rem, 6.2vw, 2.15rem);
+        line-height: 1.18;
+    }
+
+    .section-subcopy {
+        font-size: 0.95rem;
+    }
+
+    /* Mobile Hero */
+    .hero {
+        min-height: auto;
+    }
+
+    .hero-inner {
+        padding-block: 1rem 1.85rem;
+        gap: 1.35rem;
+    }
+
+    .hero-meta {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.45rem;
+        padding-bottom: 0.85rem;
+    }
+
+    .availability-pill {
         font-size: 0.78rem;
-        text-align: center;
+        line-height: 1.35;
+    }
+
+    .meta-coords {
+        font-size: 0.64rem;
+        gap: 0.45rem;
+    }
+
+    /* Hide raw GPS digits on narrow phones to keep metadata clean & 1-line */
+    .meta-coords > span:nth-child(1),
+    .meta-coords > span:nth-child(2) {
+        display: none;
+    }
+
+    .hero-stage {
+        gap: 1.65rem;
+    }
+
+    .hero-eyebrow {
+        margin-bottom: 0.8rem;
+        gap: 0.6rem;
+    }
+
+    .eyebrow-bar {
+        width: 20px;
+    }
+
+    .role-rotator {
+        font-size: 0.67rem;
+        letter-spacing: 0.12em;
+    }
+
+    .hero-title {
+        font-size: clamp(1.88rem, 9.8vw, 3.15rem);
+        line-height: 0.98;
+        letter-spacing: -0.045em;
+    }
+
+    .hero-statement {
+        margin-top: 1.1rem;
+        font-size: 0.95rem;
+        line-height: 1.6;
+        max-width: 100%;
+    }
+
+    /* Side-by-side compact CTAs save vertical space so portrait peeks on first screen */
+    .hero-cta-group {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        width: 100%;
+        gap: 0.65rem;
+        margin-top: 1.4rem;
+    }
+
+    .hero-cta-group .btn {
+        width: 100%;
+        padding: 0.84rem 0.75rem;
+        font-size: 0.86rem;
+        min-height: 44px;
+    }
+
+    .hero-portrait-wrap {
+        max-width: 100%;
+        width: 100%;
+        gap: 0.75rem;
+    }
+
+    .portrait-frame {
+        aspect-ratio: 4 / 4.25;
+        border-radius: 12px;
+    }
+
+    .portrait-img {
+        object-position: 54% 44%;
+    }
+
+    .dual-tags {
+        flex-wrap: wrap;
+        gap: 0.5rem;
+    }
+
+    .dual-tag {
+        font-size: 0.72rem;
+        padding: 0.45rem 0.65rem;
+        min-width: calc(50% - 0.25rem);
     }
 
     .hero-footer {
         flex-direction: column;
         align-items: flex-start;
+        padding-top: 1rem;
+        gap: 0.75rem;
+    }
+
+    .hero-socials {
+        gap: 0.95rem 1.35rem;
+    }
+
+    .social-text-link {
+        font-size: 0.84rem;
+        padding-block: 0.2rem;
     }
 
     .scroll-indicator { display: none; }
 
+    /* Marquee */
+    .marquee-band {
+        padding-block: 0.85rem;
+    }
+
+    .marquee-track {
+        gap: 1.6rem;
+        font-size: 0.7rem;
+    }
+
+    /* About */
+    .about-copy {
+        font-size: 0.96rem;
+        line-height: 1.68;
+        margin-bottom: 1.05rem;
+    }
+
+    .about-pillars {
+        margin-top: 1.75rem;
+        padding-top: 1.5rem;
+    }
+
+    .about-cta-wrap {
+        margin-top: 1.75rem;
+    }
+
+    .about-cta-wrap .btn {
+        width: 100%;
+        min-height: 46px;
+    }
+
+    /* Tech Stack — Clean 2-column mobile grid + scrollable pill strip */
+    .skills-head {
+        gap: 1.1rem;
+        margin-bottom: 2.25rem;
+    }
+
+    .core-stack-block {
+        margin-bottom: 3rem;
+    }
+
+    .core-stack-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0.65rem;
+    }
+
+    .core-card {
+        padding: 1.05rem 0.95rem;
+        gap: 0.55rem;
+    }
+
+    .core-card img {
+        width: 28px;
+        height: 28px;
+    }
+
+    .core-name {
+        font-size: 0.88rem;
+    }
+
+    .filter-bar {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+        padding-bottom: 0.35rem;
+        margin-inline: calc(-1 * var(--shell-pad));
+        padding-inline: var(--shell-pad);
+        gap: 0.45rem;
+    }
+
+    .filter-bar::-webkit-scrollbar {
+        display: none;
+    }
+
+    .filter-btn {
+        flex-shrink: 0;
+        padding: 0.5rem 0.88rem;
+        font-size: 0.8rem;
+        min-height: 38px;
+    }
+
+    .skills-matrix {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .skill-item {
+        padding: 0.9rem 0.78rem;
+        gap: 0.65rem;
+    }
+
+    .skill-item img {
+        width: 22px;
+        height: 22px;
+    }
+
+    .skill-glyph {
+        width: 24px;
+        height: 24px;
+        font-size: 0.56rem;
+    }
+
+    .skill-name {
+        font-size: 0.84rem;
+    }
+
+    .skill-cat {
+        font-size: 0.56rem;
+    }
+
+    /* Projects / Case Studies */
+    .projects-head {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.6rem;
+        margin-bottom: 2.25rem;
+    }
+
+    .case-studies {
+        gap: 3.4rem;
+    }
+
+    .case-study {
+        gap: 1.25rem;
+    }
+
+    .case-media {
+        border-radius: 12px;
+    }
+
+    .case-media img {
+        height: 100%;
+        transform: scale(1.01);
+    }
+
+    .media-badge {
+        top: 0.75rem;
+        left: 0.75rem;
+        font-size: 0.6rem;
+        padding: 0.28rem 0.6rem;
+    }
+
+    .case-content {
+        gap: 0.78rem;
+    }
+
+    .case-title {
+        font-size: clamp(1.32rem, 5.8vw, 1.7rem);
+    }
+
+    .case-desc {
+        font-size: 0.94rem;
+        line-height: 1.62;
+    }
+
+    .case-contrib p {
+        font-size: 0.88rem;
+    }
+
+    .case-actions {
+        gap: 1.25rem;
+        width: 100%;
+    }
+
+    .link-action {
+        min-height: 36px;
+        font-size: 0.88rem;
+    }
+
+    /* Beyond the Code — Preserve Natural Photo Proportions! */
+    .beyond-head {
+        gap: 1.25rem;
+        margin-bottom: 2.25rem;
+    }
+
+    .beyond-subtitle {
+        margin-top: 0.6rem;
+        font-size: 1rem;
+    }
+
+    .beyond-intro {
+        gap: 0.95rem;
+    }
+
+    .beyond-intro p {
+        font-size: 0.94rem;
+        line-height: 1.65;
+    }
+
+    .beyond-gallery {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 2.15rem;
+    }
+
+    .frame-wide,
+    .frame-tall,
+    .frame-mid,
+    .frame-offset {
+        grid-column: 1 / -1;
+        margin-top: 0;
+    }
+
+    /* Respect each real media file's natural orientation */
+    .frame-wide .gallery-media { aspect-ratio: 5 / 4; }
+    .frame-tall.has-photo .gallery-media { aspect-ratio: 16 / 10; }
+    .frame-mid.has-photo .gallery-media { aspect-ratio: 4 / 5; }
+    .frame-offset .gallery-media { aspect-ratio: 16 / 9; }
+
+    .film-meta-top {
+        top: 0.8rem;
+        left: 0.85rem;
+        right: 0.85rem;
+        font-size: 0.58rem;
+        letter-spacing: 0.08em;
+    }
+
+    .video-controls {
+        right: 0.7rem;
+        bottom: 0.7rem;
+        gap: 0.4rem;
+    }
+
+    .video-pill-btn {
+        padding: 0.4rem 0.78rem;
+        font-size: 0.6rem;
+        min-height: 34px;
+    }
+
+    .gallery-caption h3 {
+        font-size: 1.05rem;
+    }
+
+    .gallery-caption p {
+        font-size: 0.88rem;
+    }
+
+    .beyond-note {
+        margin-top: 2.25rem;
+        padding-top: 1.25rem;
+    }
+
+    /* Experience Timeline */
+    .experience-top {
+        gap: 1.35rem;
+        margin-bottom: 2.25rem;
+    }
+
+    .segmented-tabs {
+        width: 100%;
+        padding: 0.25rem;
+        gap: 0.1rem;
+    }
+
+    .tab-slider {
+        top: 0.25rem;
+        bottom: 0.25rem;
+    }
+
+    .seg-tab {
+        flex: 1 1 auto;
+        padding: 0.5rem 0.55rem;
+        font-size: 0.72rem;
+        text-align: center;
+        min-height: 38px;
+    }
+
+    .timeline-shell {
+        padding-left: 1.4rem;
+        gap: 1.25rem;
+    }
+
+    .timeline-spine {
+        left: 4px;
+    }
+
+    .tl-node {
+        left: calc(-1.4rem + 0px);
+        width: 9px;
+        height: 9px;
+        top: 0.55rem;
+    }
+
+    .tl-date {
+        font-size: 0.66rem;
+    }
+
+    .tl-card {
+        padding: 1.12rem 1rem;
+    }
+
+    .timeline-title-row {
+        gap: 0.45rem 0.65rem;
+    }
+
+    .timeline-title-row h3 {
+        font-size: 1.12rem;
+    }
+
+    .timeline-badge {
+        font-size: 0.7rem;
+        padding: 0.2rem 0.58rem;
+    }
+
+    .timeline-location {
+        font-size: 0.65rem;
+        margin-bottom: 0.75rem;
+    }
+
+    .timeline-points li {
+        font-size: 0.89rem;
+        padding-left: 1rem;
+    }
+
+    .cert-name {
+        font-size: 0.94rem;
+    }
+
+    /* Contact & Footer */
+    .contact-section {
+        padding-top: 4rem;
+        padding-bottom: calc(5.2rem + env(safe-area-inset-bottom));
+    }
+
+    .contact-display {
+        font-size: clamp(1.75rem, 9.2vw, 2.75rem);
+        line-height: 0.98;
+        margin-bottom: 1.2rem;
+    }
+
+    .contact-sub {
+        font-size: 0.96rem;
+        margin-bottom: 1.85rem;
+    }
+
+    .contact-email-row {
+        gap: 0.85rem;
+        margin-bottom: 1.65rem;
+    }
+
+    .email-giant {
+        font-size: clamp(0.98rem, 4.7vw, 1.4rem);
+        overflow-wrap: anywhere;
+    }
+
+    .copy-btn {
+        min-height: 36px;
+        padding: 0.45rem 0.92rem;
+    }
+
+    .contact-ctas {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0.65rem;
+        margin-bottom: 3rem;
+    }
+
+    .contact-ctas .btn {
+        width: 100%;
+        padding: 0.84rem 0.75rem;
+        font-size: 0.86rem;
+        min-height: 44px;
+    }
+
+    .footer-socials {
+        gap: 0.85rem 1.4rem;
+        font-size: 0.9rem;
+    }
+
     .footer-meta {
         flex-direction: column;
         align-items: flex-start;
+        gap: 0.55rem;
+        font-size: 0.66rem;
     }
 
-    .hero-cta-group .btn { width: 100%; }
+    /* Floating Sound Pill compact on phones */
+    .sound-pill {
+        padding: 0.48rem 0.82rem;
+        gap: 0.48rem;
+        right: max(0.9rem, env(safe-area-inset-right));
+        bottom: max(0.9rem, env(safe-area-inset-bottom));
+    }
+
+    .sound-label {
+        font-size: 0.58rem;
+    }
+}
+
+/* Ultra-Small Phones (<= 359px, e.g., iPhone SE 1st Gen / 320px) */
+@media (max-width: 359px) {
+    .hero-title {
+        font-size: 1.72rem;
+    }
+
+    .hero-cta-group,
+    .contact-ctas {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .dual-tag {
+        min-width: 100%;
+    }
+
+    .seg-tab {
+        font-size: 0.67rem;
+        padding: 0.45rem 0.2rem;
+    }
+
+    .skill-name {
+        font-size: 0.78rem;
+    }
+
+    .contact-display {
+        font-size: 1.62rem;
+    }
+}
+
+/* Short Landscape Mobile Viewports */
+@media (max-height: 540px) and (orientation: landscape) {
+    .hero {
+        min-height: auto;
+    }
+
+    .hero-inner {
+        padding-block: 1rem 1.5rem;
+        gap: 1rem;
+    }
+
+    .portrait-frame {
+        max-width: 240px;
+    }
+
+    .mobile-nav-link {
+        font-size: 1.25rem;
+        padding-block: 0.42rem;
+    }
 }
 
 
