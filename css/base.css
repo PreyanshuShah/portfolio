@@ -9,6 +9,7 @@ html {
     scroll-behavior: smooth;
     background-color: var(--bg);
     color: var(--ink);
+    overflow-x: clip;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     text-rendering: optimizeLegibility;
@@ -19,7 +20,8 @@ body {
     background-color: var(--bg);
     color: var(--ink);
     line-height: 1.65;
-    overflow-x: hidden;
+    overflow-x: clip;
+    max-width: 100%;
     transition: background-color 0.45s var(--ease-smooth), color 0.45s var(--ease-smooth);
 }
 

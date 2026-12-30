@@ -355,7 +355,10 @@ body.menu-open .menu-toggle span:last-child { transform: translateY(-3.25px) rot
 .role-rotator {
     position: relative;
     display: inline-grid;
+    align-items: center;
     overflow: hidden;
+    line-height: 1.45;
+    padding-block: 0.08em;
     font-family: var(--font-mono);
     font-size: clamp(0.72rem, 0.95vw, 0.82rem);
     letter-spacing: 0.15em;
@@ -521,7 +524,7 @@ body.theme-light .portrait-frame {
 .corner-tick.bl { bottom: 12px; left: 12px; border-bottom: 1.5px solid; border-left: 1.5px solid; }
 .corner-tick.br { bottom: 12px; right: 12px; border-bottom: 1.5px solid; border-right: 1.5px solid; }
 
-body.theme-light .dual-tags {
+.dual-tags {
     display: flex;
     justify-content: space-between;
     gap: 0.65rem;
